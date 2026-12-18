@@ -32,6 +32,12 @@ active:
     rank: "统帅"
     rank_key: "archon"
     avatar: "/img/inpost/202204/index/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full-164009959254826.jpg"
+  - name: "temp"
+    rank: "万古流芳"
+    rank_key: "ancient"
+    avatar: "/img/avatars/steam_76561198391021084.jpg"
+    steam_url: "https://steamcommunity.com/profiles/76561198391021084"
+    steam_id: "76561198391021084"
 
 alumni:
   - name: "瘦宅"
