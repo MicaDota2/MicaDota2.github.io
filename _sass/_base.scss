@@ -96,6 +96,7 @@ code,kbd,pre{font-family:var(--font-mono)}
 /* ---------- Buttons & text links ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font-family:var(--font-sans);font-size:14px;font-weight:700;line-height:1.2;letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:transform .28s var(--ease),background .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease,filter .28s ease}
 .btn .icon{width:17px;height:17px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important;filter:none !important;box-shadow:none}
 .btn--gold{background:linear-gradient(135deg,#f8d996 0%,#e8b45a 48%,#cf953c 100%);color:#1c1307;box-shadow:0 14px 32px -14px rgba(232,180,90,.72),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn--gold:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 20px 38px -14px rgba(232,180,90,.78),inset 0 1px 0 rgba(255,255,255,.55)}
 .btn--ghost-light{border-color:rgba(255,255,255,.22);color:#f8f3e9;background:rgba(255,255,255,.045)}

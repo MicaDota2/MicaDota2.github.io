@@ -4,7 +4,8 @@ active:
     rank: 统帅
     rank_key: archon
     avatar: /img/inpost/202204/index/73cf9b7503b9a7b59b9e0e84ed78dcdda56aedbc_full.jpg
-    role: 社长
+    role: 会长
+    president: true
   - name: 洋葱
     rank: 卫士
     rank_key: guardian

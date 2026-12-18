@@ -64,6 +64,9 @@ roster:
   eyebrow: 03 — THE ROSTER
   title: 我们的开黑名单
   note: 早期成员按 ID 序号升序，后续成员按照加入顺序排序。收录的前提是新同学和群友开黑过，即可被认定为活跃玩家，就会被收录进来。
+  president_eyebrow: PRESIDENT · 会长
+  president_label: 会长
+  president_note: 社团的召集人与主心骨。带队开黑、组织赛事，把一群同事变成并肩作战的队友。
   join_title: 期待新同学加入……
   join_text: 和群友开黑过，就能被收录进名册。
   join_link: 了解选手注册流程

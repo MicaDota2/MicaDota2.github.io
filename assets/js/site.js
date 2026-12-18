@@ -26,7 +26,7 @@
 
   /* ---------- 1. Body scroll lock ---------- */
   function syncBodyLock() {
-    var anyOpen = $$('.search-modal:not([hidden]), .confirm-modal:not([hidden]), .lightbox:not([hidden]), .mobile-nav:not([hidden])').length > 0;
+    var anyOpen = $$('.search-modal:not([hidden]), .confirm-modal:not([hidden]), .lightbox:not([hidden]), .mobile-nav:not([hidden]), .admin-modal:not([hidden])').length > 0;
     body.classList.toggle('modal-open', anyOpen);
   }
 
@@ -394,6 +394,7 @@
   if (rosterSearch) {
     var playerCards = $$('[data-player]');
     var joinCard = $('[data-roster-join]');
+    var presidentWrap = $('.roster__president');
     var rosterEmpty = $('[data-roster-empty]');
     var rosterCount = $('[data-roster-count]');
     var rosterSuffix = $('[data-roster-count-suffix]');
@@ -409,6 +410,10 @@
         card.hidden = !ok;
         if (ok) shown++;
       });
+      if (presidentWrap) {
+        var presidentCard = $('[data-president]', presidentWrap);
+        presidentWrap.hidden = !!(presidentCard && presidentCard.hidden);
+      }
       if (joinCard) joinCard.hidden = query.length > 0;
       if (rosterEmpty) rosterEmpty.hidden = !(query.length > 0 && shown === 0);
       if (rosterCount) rosterCount.textContent = String(shown);

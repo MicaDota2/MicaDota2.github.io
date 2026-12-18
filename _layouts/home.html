@@ -192,10 +192,47 @@ body_class: page-home
           <input type="search" id="roster-search" data-roster-search placeholder="搜索选手 ID 或段位…" aria-label="搜索选手 ID 或段位" autocomplete="off">
           <button class="roster-search__clear" type="button" data-roster-clear hidden aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
         </label>
-        <p class="roster__count" aria-live="polite"><strong data-roster-count>{{ site.data.roster.active | size }}</strong><span data-roster-count-suffix> 位现役选手</span><span class="dot-sep"></span><span>{{ site.data.roster.alumni | size }} 位转会选手</span></p>
+        <div class="roster__toolbar-right">
+          <p class="roster__count" aria-live="polite"><strong data-roster-count>{{ site.data.roster.active | size }}</strong><span data-roster-count-suffix> 位现役选手</span><span class="dot-sep"></span><span>{{ site.data.roster.alumni | size }} 位转会选手</span></p>
+          <a class="roster-manage-link" href="{{ '/roster-admin/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>管理名册</a>
+        </div>
       </div>
+      {% assign roster_active = site.data.roster.active %}
+      {% assign president = roster_active | where: "president", true | first %}
+      {% if president == nil %}
+        {% for candidate in roster_active %}{% if candidate.role == "会长" or candidate.role == "社长" %}{% assign president = candidate %}{% break %}{% endif %}{% endfor %}
+      {% endif %}
+      {% if president %}
+      <div class="roster__president" data-reveal>
+        <article class="president-card" data-player data-name="{{ president.name | downcase | escape }}" data-rank="{{ president.rank | downcase | escape }}" data-president>
+          <span class="president-card__watermark" aria-hidden="true">PRESIDENT</span>
+          <div class="president-card__avatar-wrap">
+            <span class="president-card__ring" aria-hidden="true"></span>
+            <img class="president-card__avatar" src="{{ president.avatar | relative_url }}" alt="{{ president.name }} 的头像" width="184" height="184" loading="lazy">
+            <span class="president-card__crown" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-crown"></use></svg></span>
+          </div>
+          <div class="president-card__body">
+            <div class="president-card__eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-crown"></use></svg><span>{{ roster.president_eyebrow | default: "PRESIDENT · 会长" }}</span></div>
+            <h3 class="president-card__name">{{ president.name }}</h3>
+            <div class="president-card__meta">
+              <span class="rank rank--{{ president.rank_key | default: "unranked" }}"><i class="rank__dot"></i>{{ president.rank }}</span>
+              <span class="president-card__tag">{{ roster.president_label | default: "会长" }} · 云母刀刀社</span>
+            </div>
+            <p class="president-card__note">{{ roster.president_note }}</p>
+          </div>
+          <div class="president-card__seal" aria-hidden="true">
+            <span>MICA DOTA II</span>
+            <strong>EST. 2021</strong>
+            <small>PRESIDENT</small>
+          </div>
+        </article>
+      </div>
+      {% endif %}
       <div class="roster__grid" data-roster-grid>
-        {% for member in site.data.roster.active %}
+        {% for member in roster_active %}
+        {% assign is_president_member = false %}
+        {% if president %}{% if member.name == president.name and member.avatar == president.avatar %}{% assign is_president_member = true %}{% endif %}{% endif %}
+        {% unless is_president_member %}
         <article class="player-card" data-player data-name="{{ member.name | downcase | escape }}" data-rank="{{ member.rank | downcase | escape }}">
           <div class="player-card__avatar-wrap">
             <img class="player-card__avatar" src="{{ member.avatar | relative_url }}" alt="{{ member.name }} 的头像" width="184" height="184" loading="lazy">
@@ -203,9 +240,10 @@ body_class: page-home
           </div>
           <div class="player-card__body">
             <h3 class="player-card__name">{{ member.name }}</h3>
-            <span class="rank rank--{{ member.rank_key }}"><i class="rank__dot"></i>{{ member.rank }}</span>
+            <span class="rank rank--{{ member.rank_key | default: "unranked" }}"><i class="rank__dot"></i>{{ member.rank }}</span>
           </div>
         </article>
+        {% endunless %}
         {% endfor %}
         <a class="join-card" href="{{ roster.join_url }}" target="_blank" rel="noopener noreferrer" data-roster-join>
           <span class="join-card__plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
@@ -232,7 +270,7 @@ body_class: page-home
             <img src="{{ member.avatar | relative_url }}" alt="{{ member.name }} 的头像" width="72" height="72" loading="lazy">
             <div class="alumni-card__body">
               <h4>{{ member.name }}</h4>
-              <span class="rank rank--{{ member.rank_key }}"><i class="rank__dot"></i>{{ member.rank }}</span>
+              <span class="rank rank--{{ member.rank_key | default: "unranked" }}"><i class="rank__dot"></i>{{ member.rank }}</span>
             </div>
           </article>
           {% endfor %}

@@ -276,6 +276,8 @@
 .tip-list strong{display:block;margin-bottom:2px;font-size:14px;font-weight:700;color:#fff}
 .tip-list div>span{display:block;font-size:12.5px;line-height:1.78;color:rgba(247,241,231,.58)}
 .tip-list code{padding:1px 4px;border-radius:4px;background:rgba(255,255,255,.08);font-size:11.5px;color:var(--gold-light)}
+.tip-list a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
+.tip-list a:hover{color:#fff}
 .manage-tips__links{display:flex;flex-direction:column;gap:9px}
 .manage-tips .btn--ghost-dark{border-color:rgba(255,255,255,.18);color:rgba(247,241,231,.85)}
 .manage-tips .btn--ghost-dark:hover{background:var(--gold);border-color:var(--gold);color:#1a1208}

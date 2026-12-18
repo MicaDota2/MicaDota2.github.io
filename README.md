@@ -22,6 +22,7 @@
 | `/wiki/` | `wiki-index.html` | 社团 Wiki 档案目录 |
 | `/文件名` | `wiki/文件名.md` | 单个 Wiki 页面（无扩展名短链接） |
 | `/manage/` | `manage.html` | 内容维护中心：页面 / 文章 / 数据的查看、新建、编辑、历史与删除入口 |
+| `/roster-admin/` | `roster-admin.html` | 选手名册管理：增删改查选手、现役 / 转会切换、Steam 头像自动获取 |
 | `/404.html` | `404.html` | 404 页面，可一键在 GitHub 创建缺失的 Wiki 页面 |
 
 ## 内容维护（增删查改）
@@ -85,7 +86,50 @@ toc: true                 # 是否根据 h2 / h3 / h4 自动生成目录
 
 正文中的一级标题会自动隐藏，由页面头部统一展示 `title` / `subtitle`；标题层级建议使用 `##`、`###`、`####`。
 
-### 3. 首页数据（`_data/`）
+### 4. 选手名册（`/roster-admin/` 可视化增删改查）
+
+打开 `/roster-admin/` 即可像后台一样管理「我们的开黑名单」：
+
+- **新增选手**：填写名字（自定义）、段位（自定义，常用段位自动匹配徽章配色）、可选身份标签（如社长 / 教练）、Steam 主页链接或头像图片直链；
+- **编辑选手**：修改名字、段位、身份标签，或更换 Steam 链接重新获取头像；
+- **会长专属展示**：在编辑弹窗勾选「设为会长」（或在卡片上区分标记），首页「我们的开黑名单」会把会长单独展示为一张独立的会长卡片，不再混在普通名单网格中；同一时间只保留一位会长，转会选手不能设为会长；
+- **转为转会 / 转回现役**：点击卡片上的按钮，或在编辑弹窗里修改「名册分组」；转会选手不显示身份标签；
+- **删除选手**：站内二次确认后保存生效，同时清理其专属头像文件；
+- **放弃更改 / 重新加载**：随时恢复到当前仓库版本。
+
+#### 连接 GitHub（只需一次，每个浏览器会话）
+
+本站是纯静态站点，没有自己的后端服务器。保存操作通过 GitHub API 触发仓库内的 `Update Roster` 工作流（`.github/workflows/roster.yml`）：
+
+1. 在 `/roster-admin/` 点击「填写访问令牌」；
+2. 推荐创建 **经典 Token**（[快捷创建链接](https://github.com/settings/tokens/new?scopes=repo,workflow&description=MicaDota2%20Roster%20Admin)，勾选 `repo` 与 `workflow`）；或创建 **Fine-grained Token**，仅授权 `MicaDota2/homepage`，权限至少包含 **Actions：读写** 与 **Contents：只读**；
+3. 粘贴令牌并点击「连接 GitHub」。令牌只保存在当前标签页的 `sessionStorage` 中，关闭标签页即失效，不会提交到仓库；
+4. 编辑完成后点击「保存更改」。GitHub Actions 会：校验 `base_sha` 防止覆盖并发修改 → 访问 Steam 公开资料 XML（`steamcommunity.com/id/...` 或 `/profiles/7656119...`）→ 下载 `avatarFull` 到 `img/avatars/steam_<SteamID64>.jpg` → 清理不再使用的头像 → 写回 `_data/roster.yml` → 提交并推送；
+5. GitHub Pages 自动重新构建，通常 1–3 分钟后前台名册更新。
+
+> 若保存后头像没有立即更新：GitHub Pages 存在约 10 分钟缓存，请稍候或强制刷新。若 Steam 主页无法访问 / 资料不公开，也可以直接填写「头像图片直链」，工作流会下载并转存到站点。
+> 使用该功能需要仓库启用 GitHub Actions，且你的令牌有权限触发工作流。
+
+**直接编辑 `_data/roster.yml` 仍然有效**（在 `/manage/` 中可直接查看 / 编辑 / 查看历史）：
+
+```yaml
+active:
+  - name: "Baka"
+    rank: "统帅"            # 自定义段位文字
+    rank_key: "archon"      # 徽章配色：herald / guardian / crusader / archon / legend / legendary / ancient / divine / immortal / unranked / tier-0 ~ tier-7
+    avatar: "/img/avatars/steam_76561197960287930.jpg"
+    role: "会长"            # 可选，仅现役显示
+    president: true         # true = 会长：首页单独展示会长卡片；同一时间只保留一位
+    steam_url: "https://steamcommunity.com/id/xxx/"   # 可选，供 /roster-admin/ 预填与重新获取头像
+    steam_id: "76561197960287930"                      # 可选，自动写入
+alumni: []
+```
+
+不填写 `rank_key` 时，页面会按段位文字自动匹配或生成稳定配色。
+
+**会长规则**：`president: true` 的现役选手会在首页单独显示为「会长」卡片；若没有任何 `president: true`，模板会回退识别 `role` 为「会长」或「社长」的第一位选手。通过 `/roster-admin/` 勾选「设为会长」时会自动取消其他人的会长标记并维护 `role: 会长`。
+
+### 5. 首页数据（`_data/`）
 
 首页大部分内容由三个 YAML 文件驱动，改完提交即可：
 
@@ -93,20 +137,20 @@ toc: true                 # 是否根据 h2 / h3 / h4 自动生成目录
 | --- | --- |
 | `_data/home.yml` | Hero 文案、统计数字标签、社团简介与价值卡片、文档入口、名册与攻略区标题 |
 | `_data/tournaments.yml` | 三届赛事：标题、海报、徽章、数据标签、冠军、描述与直播 / 录像链接 |
-| `_data/roster.yml` | 现役选手（`active`）与转会选手（`alumni`）：ID、头像、段位、身份 |
+| `_data/roster.yml` | 现役选手（`active`）与转会选手（`alumni`）：ID、头像、段位、身份；推荐使用 `/roster-admin/` 维护 |
 
-**新增选手**：在 `_data/roster.yml` 的 `active` 列表末尾追加一项，并把头像放到 `img/` 下：
+**手动新增选手**：在 `_data/roster.yml` 的 `active` 列表末尾追加一项，并把头像放到 `img/` 下：
 
 ```yaml
 - name: 新同学
   rank: 统帅
-  rank_key: archon     # herald / guardian / crusader / archon / legend / legendary / ancient / divine / immortal / unranked
+  rank_key: archon
   avatar: /img/inpost/2025/new-member.jpg
 ```
 
 首页 Hero 的「现役选手 / 自办赛事 / 硬核攻略」数字会根据数据自动计算，无需手动改。
 
-### 4. 图片与附件
+### 6. 图片与附件
 
 - 图片统一放在 `img/` 目录，推荐按年份 / 用途建子目录；
 - 在 Markdown 中请使用以 `/` 开头的绝对路径（如 `/img/inpost/202204/xxx.webp`），**不要用 `../img/`**，避免文章 URL 层级变化导致图片失效；

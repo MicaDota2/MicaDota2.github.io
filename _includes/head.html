@@ -18,6 +18,7 @@
   <meta name="description" content="{{ meta_desc | escape }}">
   <meta name="author" content="{{ site.title }}">
   <meta name="theme-color" content="#090b12">
+  {% if page.url == "/roster-admin/" %}<meta name="robots" content="noindex,nofollow">{% endif %}
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 

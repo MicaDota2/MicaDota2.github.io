@@ -1,0 +1,244 @@
+---
+layout: default
+title: 选手名册管理
+description: 云母刀刀社开黑名单管理：添加、编辑、删除选手，支持在现役与转会选手之间调整，并可输入 Steam 主页链接自动获取头像。
+permalink: /roster-admin/
+body_class: page-roster-admin
+sitemap: false
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign wiki_folder = site.wiki_folder | default: "wiki" %}
+<main id="main">
+  <section class="page-hero page-hero--compact page-hero--roster-admin">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <a href="{{ '/manage/' | relative_url }}">内容管理</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <span aria-current="page">选手名册管理</span>
+      </nav>
+      <div class="page-hero__row">
+        <div class="page-hero__copy">
+          <span class="eyebrow eyebrow--light">ROSTER STUDIO · 选手管理</span>
+          <h1>开黑名单管理</h1>
+          <p class="page-hero__desc">在这里添加、编辑或删除选手，也可以把现役选手调整为转会选手。填写 Steam 主页链接后，保存时由 GitHub Actions 自动获取 Steam 头像并更新到站点名册。</p>
+          <div class="page-hero__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>现役与转会名册统一管理</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>自动提交 {{ site.repository_url | remove: "https://github.com/" }}</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>发布延迟约 1–3 分钟</span>
+          </div>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--gold" href="{{ '/' | relative_url }}#roster"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>查看前台名册</a>
+          <a class="btn btn--ghost-light" href="{{ '/manage/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>返回内容管理</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light roster-admin">
+    <div class="container">
+      <noscript><div class="admin-notice admin-notice--error"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><div>选手管理需要启用 JavaScript 才能使用。</div></div></noscript>
+
+      <!-- GitHub connection -->
+      <div class="admin-auth" id="admin-auth">
+        <div class="admin-auth__main">
+          <span class="admin-auth__icon"><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg></span>
+          <div>
+            <h2 id="auth-heading">连接 GitHub 以保存更改</h2>
+            <p id="auth-desc">未连接时仍可浏览和编辑预览；保存更改需要通过 GitHub 访问令牌触发名册更新工作流。</p>
+          </div>
+        </div>
+        <span class="admin-auth__status" id="auth-status"><i></i><span id="auth-status-text">未连接</span></span>
+        <button class="btn btn--ink btn--sm" type="button" id="auth-toggle" aria-expanded="false" aria-controls="auth-panel"><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg><span id="auth-toggle-label">填写访问令牌</span></button>
+      </div>
+
+      <div class="admin-auth__panel" id="auth-panel" hidden>
+        <h3>如何获取 GitHub 访问令牌？</h3>
+        <p class="admin-auth__panel-desc">令牌只保存在当前浏览器的会话中（关闭标签页即失效），不会写入站点代码或提交到仓库。</p>
+        <div class="admin-steps">
+          <div class="admin-step">
+            <span>STEP 01</span>
+            <strong>创建经典 Token</strong>
+            <p>推荐使用经典令牌，勾选 <code>repo</code> 与 <code>workflow</code> 权限：<a href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=MicaDota2%20Roster%20Admin" target="_blank" rel="noopener noreferrer">打开创建页面 ↗</a></p>
+          </div>
+          <div class="admin-step">
+            <span>STEP 02</span>
+            <strong>或使用 Fine-grained Token</strong>
+            <p>仅授权 <code>MicaDota2/homepage</code>：Actions 读写、Contents 只读即可。若使用细粒度令牌，请确认仓库已启用 GitHub Actions。</p>
+          </div>
+          <div class="admin-step">
+            <span>STEP 03</span>
+            <strong>粘贴并连接</strong>
+            <p>把生成的令牌粘贴到下方。保存更改时将通过 GitHub API 触发 <code>roster.yml</code> 工作流完成头像获取与提交。</p>
+          </div>
+        </div>
+        <form class="token-form" id="token-form" autocomplete="off">
+          <input type="password" id="token-input" name="token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx 或 github_pat_xxxxxxxx" aria-label="GitHub 访问令牌" autocomplete="off" spellcheck="false">
+          <button class="btn btn--gold" type="submit" id="token-connect">连接 GitHub</button>
+          <button class="btn btn--ghost-dark" type="button" id="token-disconnect" hidden>断开连接</button>
+        </form>
+        <div class="admin-form-msg" id="token-message" hidden></div>
+        <p class="token-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>为什么需要令牌？本站是纯静态站点，没有自己的服务器；浏览器通过 GitHub API 触发仓库内的安全更新流程，由 GitHub Actions 在服务端获取 Steam 头像并提交 <code>_data/roster.yml</code>。令牌权限只用于触发工作流，不会暴露在站点中。</span></p>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="admin-toolbar">
+        <div class="admin-stats" aria-live="polite">
+          现役 <strong id="stat-active">—</strong> 人<span class="dot-sep"></span>转会 <strong id="stat-alumni">—</strong> 人<span class="dot-sep"></span>待保存 <strong id="stat-dirty" class="is-dirty-strong">0</strong> 项
+        </div>
+        <div class="admin-toolbar__actions">
+          <button class="btn btn--ghost-dark btn--sm" type="button" id="btn-reload" title="从仓库重新读取最新名册"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>重新加载</button>
+          <button class="btn btn--ghost-dark btn--sm" type="button" id="btn-reset" disabled><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>放弃更改</button>
+          <button class="btn btn--gold" type="button" id="btn-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新增选手</button>
+          <button class="btn btn--ink" type="button" id="btn-save" disabled><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span id="btn-save-label">保存更改</span></button>
+        </div>
+      </div>
+
+      <div class="admin-notice" id="admin-notice" hidden role="status"></div>
+
+      <!-- Active roster -->
+      <section class="admin-section" aria-labelledby="admin-active-title">
+        <div class="admin-section__head">
+          <h2 id="admin-active-title">现役选手 <span id="count-active">0</span></h2>
+          <p>显示在首页「我们的开黑名单」中，按此处顺序排列。</p>
+        </div>
+        <div class="admin-roster-grid" id="active-grid"></div>
+        <div class="admin-empty" id="active-empty" hidden>暂无现役选手，点击右上角「新增选手」添加第一位。</div>
+      </section>
+
+      <!-- Alumni roster -->
+      <section class="admin-section" aria-labelledby="admin-alumni-title">
+        <div class="admin-section__head">
+          <h2 id="admin-alumni-title">转会选手 <span id="count-alumni">0</span></h2>
+          <p>显示在首页「转会选手」区域，他们的荣誉一直流传在社团中。</p>
+        </div>
+        <div class="admin-roster-grid" id="alumni-grid"></div>
+        <div class="admin-empty" id="alumni-empty" hidden>暂无转会选手。可以在编辑现役选手时把分组改为「转会选手」。</div>
+      </section>
+
+      <div class="admin-help">
+        <div class="admin-help__card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>自定义名字与段位</h3>
+          <p>名字、段位都可以自由填写。常见段位（先锋 / 卫士 / 中军 / 统帅 / 传奇 / 万古流芳 / 超凡入圣 / 冠绝一世 等）会自动匹配对应徽章颜色；自定义段位会自动分配一个稳定的彩色徽章。在编辑弹窗勾选「设为会长」，首页会以独立的会长卡片重点展示。</p>
+        </div>
+        <div class="admin-help__card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>Steam 头像自动获取</h3>
+          <p>填写 <code>steamcommunity.com/id/自定义链接</code> 或 <code>/profiles/7656119...</code> 主页链接，保存时由 GitHub Actions 在服务端读取 Steam 公开资料并下载头像，保存到 <code>img/avatars/</code>，无需手动上传。</p>
+        </div>
+        <div class="admin-help__card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>保存与生效</h3>
+          <p>点击「保存更改」后会自动提交 <code>_data/roster.yml</code> 与头像文件，GitHub Pages 随即重新构建（约 1–3 分钟）。也可以在「内容管理」里直接编辑该 YAML 文件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Player editor modal -->
+<div class="admin-modal" id="player-modal" hidden>
+  <div class="admin-modal__backdrop" data-player-modal-close></div>
+  <div class="admin-modal__panel" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+    <div class="admin-modal__head">
+      <div>
+        <span class="eyebrow">PLAYER PROFILE</span>
+        <h2 id="player-modal-title">新增选手</h2>
+      </div>
+      <button class="icon-btn admin-modal__close" type="button" data-player-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <form id="player-form" novalidate>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="field-name">选手名字 <em>*</em></label>
+          <input id="field-name" name="name" type="text" maxlength="30" placeholder="例如：Baka、洋葱、新同学" autocomplete="off" required>
+          <small>自定义名字，公开展示在名册与首页。</small>
+        </div>
+        <div class="form-field">
+          <label for="field-rank">段位 <em>*</em></label>
+          <input id="field-rank" name="rank" type="text" maxlength="20" list="rank-suggestions" placeholder="例如：统帅、冠绝一世、一代传奇" autocomplete="off" required>
+          <datalist id="rank-suggestions">
+            <option value="先锋"></option><option value="卫士"></option><option value="中军"></option><option value="统帅"></option>
+            <option value="传奇"></option><option value="一代传奇"></option><option value="万古流芳"></option><option value="超凡入圣"></option>
+            <option value="冠绝一世"></option><option value="未定级"></option>
+          </datalist>
+          <small>可以填写任意自定义段位；徽章颜色会自动适配。</small>
+        </div>
+        <div class="form-field">
+          <label for="field-group">名册分组</label>
+          <select id="field-group" name="group">
+            <option value="active">现役选手（开黑名单）</option>
+            <option value="alumni">转会选手</option>
+          </select>
+          <small>把现役选手改为「转会选手」，保存后即移动到转会区，反之亦然。</small>
+        </div>
+        <div class="form-field">
+          <label for="field-role">身份标签（可选）</label>
+          <input id="field-role" name="role" type="text" maxlength="12" placeholder="例如：会长、副会长、教练" autocomplete="off">
+          <small>仅在现役名册中显示；会长会自动带有「会长」身份。</small>
+        </div>
+        <div class="form-field form-field--full" id="field-president-wrap">
+          <label class="form-check"><input type="checkbox" id="field-president"> 设为会长（首页「我们的开黑名单」单独展示，并显示会长专属徽章）</label>
+          <small>同一时间只保留一位会长；勾选后会自动取消其他人的会长标记。转会选手不能设为会长。</small>
+        </div>
+        <div class="form-field form-field--full">
+          <label for="field-steam">Steam 主页链接</label>
+          <input id="field-steam" name="steam_url" type="url" maxlength="300" placeholder="https://steamcommunity.com/id/你的自定义链接/ 或 /profiles/7656119..." autocomplete="off" spellcheck="false">
+          <small>支持 <code>/id/自定义链接</code> 与 <code>/profiles/7656119...</code>。保存时会自动从 Steam 获取头像并上传到站点，无需手动换头像。</small>
+        </div>
+        <div class="form-field form-field--full">
+          <label for="field-avatar-url">头像图片直链（可选，替代 Steam 自动获取）</label>
+          <input id="field-avatar-url" name="avatar_remote" type="url" maxlength="500" placeholder="https://example.com/avatar.jpg" autocomplete="off" spellcheck="false">
+          <small>如果 Steam 主页无法访问，也可以直接填入一张头像图片的 URL；保存时会下载并转存到站点。</small>
+        </div>
+        <div class="form-field form-field--full" id="field-refresh-wrap" hidden>
+          <label class="form-check"><input type="checkbox" id="field-refresh"> 保存时重新从 Steam / 图片直链获取头像（修改上方链接时会自动勾选）</label>
+        </div>
+      </div>
+      <div class="avatar-preview">
+        <div class="avatar-preview__img" id="avatar-preview">
+          <img id="avatar-preview-img" alt="头像预览" hidden>
+          <span id="avatar-preview-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+        </div>
+        <div class="avatar-preview__info">
+          <strong>选手头像</strong>
+          <p id="avatar-preview-note">保存时自动从 Steam 获取头像</p>
+        </div>
+      </div>
+      <div class="form-error" id="form-error" hidden></div>
+      <div class="admin-modal__actions">
+        <button class="btn btn--ghost-dark" type="button" data-player-modal-close>取消</button>
+        <button class="btn btn--gold" type="submit" id="player-submit">添加到名册</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete confirm modal -->
+<div class="admin-modal" id="delete-modal" hidden>
+  <div class="admin-modal__backdrop" data-delete-modal-close></div>
+  <div class="admin-modal__panel admin-modal__panel--sm" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="admin-modal__head">
+      <div>
+        <span class="eyebrow">REMOVE PLAYER</span>
+        <h2 id="delete-modal-title">删除这位选手？</h2>
+      </div>
+      <button class="icon-btn admin-modal__close" type="button" data-delete-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="admin-delete-body">
+      <div class="admin-delete-target">
+        <img id="delete-avatar" alt="" hidden>
+        <div><strong id="delete-name">—</strong><small id="delete-meta">—</small></div>
+      </div>
+      <p>删除后点击「保存更改」才会真正生效；提交后该选手会从公开名册中移除，其专属头像文件也会一并清理。</p>
+      <div class="admin-modal__actions">
+        <button class="btn btn--ghost-dark" type="button" data-delete-modal-close>取消</button>
+        <button class="btn btn--danger" type="button" id="delete-confirm"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/vendor/js-yaml.min.js' | relative_url }}?v={{ site.time | date: '%Y%m%d' }}"></script>
+<script src="{{ '/assets/js/roster-admin.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H' }}"></script>

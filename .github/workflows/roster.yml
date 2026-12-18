@@ -1,0 +1,42 @@
+name: Update Roster
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "Roster update payload (JSON)"
+        required: true
+        type: string
+      summary:
+        description: "Commit summary"
+        required: false
+        default: "更新选手名册"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roster-update
+  cancel-in-progress: false
+
+jobs:
+  update-roster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Resolve Steam avatars and update roster
+        env:
+          ROSTER_PAYLOAD: ${{ inputs.payload }}
+          ROSTER_SUMMARY: ${{ inputs.summary }}
+        run: node .github/scripts/update-roster.mjs

@@ -35,6 +35,7 @@ search_summary: 维护 Wiki 页面、攻略文章、选手名册与站点配置�
         <div class="page-hero__actions">
           <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Wiki 页面</a>
           <a class="btn btn--ghost-light" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>发表新文章</a>
+          <a class="btn btn--ghost-light" href="{{ '/roster-admin/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>选手名册管理</a>
         </div>
       </div>
     </div>
@@ -154,6 +155,7 @@ search_summary: 维护 Wiki 页面、攻略文章、选手名册与站点配置�
             <div class="manage-row__title" role="cell"><span class="manage-row__badge manage-row__badge--data"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><div><strong>选手名册</strong><small>现役与转会选手的 ID、头像路径、段位与身份标记</small></div></div>
             <div class="manage-row__path" role="cell"><code>_data/roster.yml</code><small>YAML</small></div>
             <div class="manage-row__actions" role="cell">
+              <a class="action-chip action-chip--view" href="{{ '/roster-admin/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>管理名册</span></a>
               <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/_data/roster.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
               <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/_data/roster.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
               <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/_data/roster.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
@@ -230,7 +232,7 @@ toc: true
             <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>Wiki 页面</strong><span>文件放在 <code>wiki/</code>，访问地址是 <code>/文件名</code>（不带 <code>.md</code>）。缺少 front matter 时，标题会自动取第一个一级标题。</span></div></li>
             <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>攻略文章</strong><span>文件名必须是 <code>YYYY-MM-DD-标题.md</code>。<code>order</code> 越小越靠前；<code>reading_time</code> 是预计阅读分钟数；<code>featured: true</code> 才会出现在首页推荐位。</span></div></li>
             <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>图片与附件</strong><span>上传到仓库 <code>img/</code> 目录，在 Markdown 中建议用 <code>/img/路径</code> 绝对路径引用，页面内点击图片可放大查看。</span></div></li>
-            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>选手名册</strong><span>编辑 <code>_data/roster.yml</code>。<code>rank_key</code> 可选：<code>herald</code>、<code>guardian</code>、<code>crusader</code>、<code>archon</code>、<code>legend</code>、<code>legendary</code>、<code>ancient</code>、<code>divine</code>、<code>immortal</code>、<code>unranked</code>。</span></div></li>
+            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>选手名册</strong><span>推荐使用 <a href="{{ '/roster-admin/' | relative_url }}">选手名册管理</a> 可视化增删改查、切换现役/转会并自动获取 Steam 头像；也可以直接编辑 <code>_data/roster.yml</code>，<code>rank_key</code> 可选 <code>herald</code> / <code>guardian</code> / <code>crusader</code> / <code>archon</code> / <code>legend</code> / <code>legendary</code> / <code>ancient</code> / <code>divine</code> / <code>immortal</code> / <code>unranked</code> / <code>tier-0</code>～<code>tier-7</code>。</span></div></li>
             <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>关于删除</strong><span>删除操作会打开 GitHub 的删除确认页，仍需在 GitHub 上提交才会生效；即使误删，也可以在仓库的提交历史中恢复。</span></div></li>
           </ul>
           <div class="manage-tips__links">
