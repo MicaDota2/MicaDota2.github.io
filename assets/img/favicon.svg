@@ -1,15 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="云母刀刀社 · 不朽盾徽章">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#FFE9B8"/><stop offset="0.48" stop-color="#E8B45A"/><stop offset="1" stop-color="#9C621D"/>
-    </linearGradient>
-    <radialGradient id="bg" cx="0.5" cy="0.32" r="0.8">
-      <stop offset="0" stop-color="#3A1420"/><stop offset="0.6" stop-color="#11131C"/><stop offset="1" stop-color="#07090D"/>
+    <radialGradient id="favBg" cx="0.5" cy="0.28" r="0.86">
+      <stop offset="0" stop-color="#3D1622"/>
+      <stop offset="0.55" stop-color="#12141E"/>
+      <stop offset="1" stop-color="#07090D"/>
     </radialGradient>
+    <radialGradient id="favGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#D42B3A" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#D42B3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="favRim" x1="0.08" y1="0" x2="0.58" y2="1">
+    <stop offset="0" stop-color="#FFF0C4"/>
+    <stop offset="0.3" stop-color="#EDBB62"/>
+    <stop offset="0.62" stop-color="#C48636"/>
+    <stop offset="1" stop-color="#774718"/>
+    </linearGradient>
+    <linearGradient id="favGold" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="#FFF2CF"/>
+    <stop offset="0.5" stop-color="#E8B257"/>
+    <stop offset="1" stop-color="#9E601C"/>
+    </linearGradient>
+    <linearGradient id="favSteel" x1="0.05" y1="0.05" x2="0.95" y2="0.95">
+    <stop offset="0" stop-color="#F3EEE2"/>
+    <stop offset="0.32" stop-color="#CEC4B3"/>
+    <stop offset="0.66" stop-color="#978D7E"/>
+    <stop offset="1" stop-color="#5E574E"/>
+    </linearGradient>
+    <radialGradient id="favField" cx="0.5" cy="0.45" r="0.65">
+    <stop offset="0" stop-color="#3A1724"/>
+    <stop offset="0.56" stop-color="#15121B"/>
+    <stop offset="1" stop-color="#07080D"/>
+    </radialGradient>
+    <radialGradient id="favCrimson" cx="0.36" cy="0.28" r="0.9">
+    <stop offset="0" stop-color="#B6293A"/>
+    <stop offset="0.52" stop-color="#7C1425"/>
+    <stop offset="1" stop-color="#3F0A15"/>
+    </radialGradient>
+    <radialGradient id="favHole" cx="0.4" cy="0.34" r="0.75">
+    <stop offset="0" stop-color="#26212B"/>
+    <stop offset="0.55" stop-color="#111018"/>
+    <stop offset="1" stop-color="#05060A"/>
+    </radialGradient>
+    <clipPath id="favFieldClip"><circle cx="32" cy="31.4" r="20.2"/></clipPath>
+    <clipPath id="favFrame"><rect width="64" height="64" rx="14"/></clipPath>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#E8B45A" stroke-opacity="0.38" stroke-width="1.5"/>
-  <path d="M32 11.5 49.5 18.1v13.5c0 10.1-7.9 16.2-17.5 19.6-9.6-3.4-17.5-9.5-17.5-19.6V18.1L32 11.5Z" fill="#0B0D14" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M32 17.4 35.4 22.2 32 27 28.6 22.2 32 17.4Z" fill="#D42B3A" stroke="#FFD98C" stroke-width="1"/>
-  <path d="M21.4 43V28.4L32 37.2l10.6-8.8V43h-5.6V34.2L32 38.5l-5-4.3V43h-5.6Z" fill="url(#gold)"/>
+
+  <rect width="64" height="64" rx="14" fill="url(#favBg)"/>
+  <g clip-path="url(#favFrame)">
+    <circle cx="32" cy="30" r="31" fill="url(#favGlow)"/>
+  </g>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#E8B45A" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <g transform="translate(32 32) scale(0.9) translate(-32 -31.4)">
+    <!-- 不朽盾轮廓：圆形拱顶、两侧耳翼、耳下内收凹口、圆肩收底 -->
+    <path d="M32 2.8C42.6 2.8 52.2 7.8 57.4 16.4C59.4 20.4 60.5 25.4 60.5 30.6C60.5 34 60.3 37.2 59.4 39.2C58.9 40.2 57.8 40.8 56.4 40.8L55 40.8C53 40.8 51.4 41.6 50.3 43.4C49.5 44.8 49 46.8 48.8 49.4C48.6 52 48.4 54.2 47.4 55.8C46.4 57.3 44.6 58 42.4 58.2C39.2 58.5 36 58.6 32 58.6C28 58.6 24.8 58.5 21.6 58.2C19.4 58 17.6 57.3 16.6 55.8C15.6 54.2 15.4 52 15.2 49.4C15 46.8 14.5 44.8 13.7 43.4C12.6 41.6 11 40.8 9 40.8L7.6 40.8C6.2 40.8 5.1 40.2 4.6 39.2C3.7 37.2 3.5 34 3.5 30.6C3.5 25.4 4.6 20.4 6.6 16.4C11.8 7.8 21.4 2.8 32 2.8Z" fill="url(#favRim)" stroke="#24130A" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M32 2.8C42.6 2.8 52.2 7.8 57.4 16.4C59.4 20.4 60.5 25.4 60.5 30.6C60.5 34 60.3 37.2 59.4 39.2C58.9 40.2 57.8 40.8 56.4 40.8L55 40.8C53 40.8 51.4 41.6 50.3 43.4C49.5 44.8 49 46.8 48.8 49.4C48.6 52 48.4 54.2 47.4 55.8C46.4 57.3 44.6 58 42.4 58.2C39.2 58.5 36 58.6 32 58.6C28 58.6 24.8 58.5 21.6 58.2C19.4 58 17.6 57.3 16.6 55.8C15.6 54.2 15.4 52 15.2 49.4C15 46.8 14.5 44.8 13.7 43.4C12.6 41.6 11 40.8 9 40.8L7.6 40.8C6.2 40.8 5.1 40.2 4.6 39.2C3.7 37.2 3.5 34 3.5 30.6C3.5 25.4 4.6 20.4 6.6 16.4C11.8 7.8 21.4 2.8 32 2.8Z" fill="none" stroke="#FFEAB6" stroke-opacity="0.38" stroke-width="0.55" transform="translate(32 31) scale(0.95) translate(-32 -31)"/>
+
+    <path d="M32 2.8C42.6 2.8 52.2 7.8 57.4 16.4C59.4 20.4 60.5 25.4 60.5 30.6C60.5 34 60.3 37.2 59.4 39.2C58.9 40.2 57.8 40.8 56.4 40.8L55 40.8C53 40.8 51.4 41.6 50.3 43.4C49.5 44.8 49 46.8 48.8 49.4C48.6 52 48.4 54.2 47.4 55.8C46.4 57.3 44.6 58 42.4 58.2C39.2 58.5 36 58.6 32 58.6C28 58.6 24.8 58.5 21.6 58.2C19.4 58 17.6 57.3 16.6 55.8C15.6 54.2 15.4 52 15.2 49.4C15 46.8 14.5 44.8 13.7 43.4C12.6 41.6 11 40.8 9 40.8L7.6 40.8C6.2 40.8 5.1 40.2 4.6 39.2C3.7 37.2 3.5 34 3.5 30.6C3.5 25.4 4.6 20.4 6.6 16.4C11.8 7.8 21.4 2.8 32 2.8Z" fill="none" stroke="#6B4219" stroke-opacity="0.5" stroke-width="0.55" transform="translate(32 31) scale(0.905) translate(-32 -31)"/>
+
+    <!-- 暗色凹面 -->
+    <circle cx="32" cy="31.4" r="20.4" fill="url(#favField)" stroke="#24130A" stroke-width="1.1"/>
+    <circle cx="32" cy="31.4" r="19.85" fill="none" stroke="url(#favGold)" stroke-width="0.75" opacity="0.8"/>
+
+    <!-- 双股钢银阴阳鱼：对应不朽盾银色浮雕与 TI 徽章的旋转双鳍 -->
+    <g clip-path="url(#favFieldClip)">
+    <g transform="translate(32 31.4) rotate(-45)">
+    <path d="M0-18.7A18.7 18.7 0 0 1 0 18.7A9.35 9.35 0 0 1 0 0A9.35 9.35 0 0 0 0-18.7Z" fill="url(#favSteel)" stroke="#090B10" stroke-width="1.65" stroke-linejoin="round"/>
+    <path d="M0-18.7A18.7 18.7 0 0 1 0 18.7A9.35 9.35 0 0 1 0 0A9.35 9.35 0 0 0 0-18.7Z" fill="url(#favSteel)" stroke="#090B10" stroke-width="1.65" stroke-linejoin="round" transform="rotate(180)"/>
+    <path d="M4.6-15.6A16.3 16.3 0 0 1 15.6-4.6" fill="none" stroke="#FFFDF4" stroke-opacity="0.55" stroke-width="0.65" stroke-linecap="round"/>
+    <path d="M-4.6 15.6A16.3 16.3 0 0 1-15.6 4.6" fill="none" stroke="#FFFDF4" stroke-opacity="0.24" stroke-width="0.55" stroke-linecap="round"/>
+    </g>
+    <circle cx="32" cy="31.4" r="20.2" fill="none" stroke="#08090E" stroke-opacity="0.35" stroke-width="0.8"/>
+    </g>
+
+    <!-- 五枚不朽盾圆钉：顶部 1 枚 + 耳翼 2 枚 + 下角 2 枚 -->
+    <g fill="url(#favHole)" stroke="url(#favGold)" stroke-width="1.15">
+    <circle cx="32" cy="6.5" r="2.15"/>
+    <circle cx="7.9" cy="33.0" r="2.55"/>
+    <circle cx="56.1" cy="33.0" r="2.55"/>
+    <circle cx="19.7" cy="50.4" r="2.05"/>
+    <circle cx="44.3" cy="50.4" r="2.05"/>
+    </g>
+    <g fill="none" stroke="#FFE7B0" stroke-opacity="0.32" stroke-width="0.45">
+    <circle cx="32" cy="6.5" r="1.25"/>
+    <circle cx="7.9" cy="33.0" r="1.55"/>
+    <circle cx="56.1" cy="33.0" r="1.55"/>
+    <circle cx="19.7" cy="50.4" r="1.15"/>
+    <circle cx="44.3" cy="50.4" r="1.15"/>
+    </g>
+
+    <!-- 绯红珐琅方徽 + 云母 M（呼应游戏内徽章的红色核心） -->
+    <path d="M25.6 22.4H38.4L41.2 25.2V37.6L38.4 40.4H25.6L22.8 37.6V25.2Z" fill="url(#favCrimson)" stroke="url(#favGold)" stroke-width="1.6" stroke-linejoin="miter"/>
+    <path d="M25.6 22.4H38.4L41.2 25.2V37.6L38.4 40.4H25.6L22.8 37.6V25.2Z" fill="none" stroke="#2B080F" stroke-opacity="0.55" stroke-width="0.55" transform="translate(32 31.4) scale(0.9) translate(-32 -31.4)"/>
+    <path d="M-5.15 4.1V-4.1L0 0.9 5.15-4.1V4.1H2.7V-1.05L0 1.7-2.7-1.05V4.1Z" fill="#FFE9B9" transform="translate(32 31.4)"/>
+  </g>
 </svg>
