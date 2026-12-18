@@ -12,7 +12,7 @@ baseurl: ""
 lang: zh-CN
 timezone: Asia/Shanghai
 
-# GitHub 仓库信息（用于 Git-Wiki 的查看 / 编辑 / 历史 / 删除 / 新建链接）
+# GitHub 仓库信息（用于内容管理页的查看 / 编辑 / 历史 / 删除 / 新建链接）
 repository_url: https://github.com/MicaDota2/homepage
 branch: main
 wiki_folder: wiki
@@ -62,15 +62,7 @@ permalink: /blog/posts/:year/:month/:day/:title:output_ext
 exclude:
   - README.md
   - CONTRIBUTING.md
-  - CODE_OF_CONDUCT.md
-  - PULL_REQUEST_TEMPLATE.md
   - LICENSE
-  - sync-wiki.sh
   - Dockerfile
   - docker-compose.yml
-  - Gemfile
-  - Gemfile.lock
-  - node_modules
-  - vendor
-  - wiki/extensionless
   - .preview
