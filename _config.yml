@@ -13,7 +13,7 @@ lang: zh-CN
 timezone: Asia/Shanghai
 
 # GitHub 仓库信息（用于内容管理页的查看 / 编辑 / 历史 / 删除 / 新建链接）
-repository_url: https://github.com/MicaDota2/homepage
+repository_url: https://github.com/MicaDota2/MicaDota2.github.io
 branch: main
 wiki_folder: wiki
 post_folder: _posts
