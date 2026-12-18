@@ -61,11 +61,10 @@
 @media (max-width:1100px){
   .admin-player{grid-template-columns:64px minmax(0,1fr)}
   .admin-player__avatar{width:64px;height:64px}
-  .admin-player__actions{grid-column:1/-1;justify-content:flex-end;padding-top:10px;border-top:1px dashed var(--line-light)}
+  .admin-player__actions{grid-column:1/-1;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px dashed var(--line-light)}
 }
 
 @media (max-width:960px){
-  .admin-roster-grid{grid-template-columns:1fr}
   .admin-help{grid-template-columns:1fr}
   .admin-steps{grid-template-columns:1fr}
   .manage-tips__links .btn{flex:1 1 auto}
@@ -94,6 +93,7 @@
 }
 
 @media (max-width:860px){
+  .admin-toolbar{position:static}
   .roster__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .alumni__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-values{grid-template-columns:1fr}
@@ -103,6 +103,10 @@
   .article-pager{grid-template-columns:1fr}
   .article-pager__spacer{display:none}
   .article-pager__item--next{align-items:flex-start;text-align:left}
+}
+
+@media (max-width:720px){
+  .admin-roster-grid{grid-template-columns:1fr}
 }
 
 @media (max-width:760px){
@@ -238,6 +242,8 @@
 }
 
 @media (max-width:440px){
+  .admin-player__actions{gap:6px}
+  .admin-player__actions button{padding:7px 9px}
   .brand__mark{width:34px;height:34px}
   .brand__cn{font-size:16.5px}
   .brand__en{font-size:9px;letter-spacing:.1em}
