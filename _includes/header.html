@@ -15,6 +15,7 @@
     <nav class="site-nav" aria-label="主导航">
       <a class="nav-link{% if page.url == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}" data-nav="home">首页</a>
       <a class="nav-link" href="{{ '/' | relative_url }}#honors" data-nav="honors">赛事荣誉</a>
+      <a class="nav-link nav-link--hot" href="https://omgdota.com/cosmicchaos/" target="_blank" rel="noopener noreferrer" aria-label="迷乱奇境攻略站（新窗口打开）">迷乱奇境<span class="nav-link__hot">HOT</span></a>
       <a class="nav-link" href="{{ '/' | relative_url }}#roster" data-nav="roster">选手名册</a>
       <a class="nav-link{% if is_blog %} is-active{% endif %}" href="{{ '/blog/' | relative_url }}" data-nav="guides">战术百科</a>
       <a class="nav-link{% if is_wiki %} is-active{% endif %}" href="{{ '/wiki/' | relative_url }}" data-nav="wiki">社团 Wiki</a>
@@ -51,10 +52,11 @@
     <nav class="mobile-nav__links" aria-label="移动端导航">
       <a href="{{ '/' | relative_url }}"><span class="mobile-nav__no">01</span>首页<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
       <a href="{{ '/' | relative_url }}#honors"><span class="mobile-nav__no">02</span>赛事荣誉<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
-      <a href="{{ '/' | relative_url }}#roster"><span class="mobile-nav__no">03</span>选手名册<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
-      <a href="{{ '/blog/' | relative_url }}"><span class="mobile-nav__no">04</span>战术百科<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
-      <a href="{{ '/wiki/' | relative_url }}"><span class="mobile-nav__no">05</span>社团 Wiki<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
-      <a href="{{ '/manage/' | relative_url }}"><span class="mobile-nav__no">06</span>内容管理<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="https://omgdota.com/cosmicchaos/" target="_blank" rel="noopener noreferrer" aria-label="迷乱奇境攻略站（新窗口打开）"><span class="mobile-nav__no">03</span>迷乱奇境<span class="mobile-nav__hot">HOT</span><span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></a>
+      <a href="{{ '/' | relative_url }}#roster"><span class="mobile-nav__no">04</span>选手名册<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/blog/' | relative_url }}"><span class="mobile-nav__no">05</span>战术百科<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/wiki/' | relative_url }}"><span class="mobile-nav__no">06</span>社团 Wiki<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/manage/' | relative_url }}"><span class="mobile-nav__no">07</span>内容管理<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
     </nav>
     <div class="mobile-nav__tools">
       <button class="btn btn--ghost-light btn--block" type="button" data-search-open>
