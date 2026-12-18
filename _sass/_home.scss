@@ -73,7 +73,7 @@
 .resources__head{display:flex;flex-direction:column;gap:4px;min-width:110px}
 .resources__head h3{font-size:18px;font-weight:800}
 .resources__head span{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold-deep)}
-.resources__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.resources__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .resource-link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,253,249,.7);border:1px solid var(--line-light);transition:transform .3s var(--ease),background .3s ease,border-color .3s ease,box-shadow .3s ease}
 .resource-link:hover{transform:translateY(-3px);background:var(--paper);border-color:rgba(232,180,90,.6);box-shadow:var(--shadow-card)}
 .resource-link__icon{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#151925;color:var(--gold)}
