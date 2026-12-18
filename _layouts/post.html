@@ -1,0 +1,109 @@
+---
+layout: default
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign post_folder = site.post_folder | default: "_posts" %}
+{% assign series = site.posts | where: "featured", true | sort: "order" %}
+{% assign current_idx = nil %}
+{% for p in series %}{% if p.url == page.url %}{% assign current_idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_post = nil %}{% assign next_post = nil %}
+{% if current_idx != nil %}
+  {% assign prev_i = current_idx | minus: 1 %}
+  {% assign next_i = current_idx | plus: 1 %}
+  {% if current_idx > 0 %}{% assign prev_post = series[prev_i] %}{% endif %}
+  {% if next_i < series.size %}{% assign next_post = series[next_i] %}{% endif %}
+{% endif %}
+<main id="main">
+  <section class="page-hero page-hero--post">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <a href="{{ '/blog/' | relative_url }}">战术百科</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <span aria-current="page">{{ page.category | default: "攻略" }}</span>
+      </nav>
+      <div class="post-hero">
+        <div class="post-hero__main">
+          <div class="post-hero__tags">
+            <span class="post-cat post-cat--{{ page.accent | default: 'gold' }}"><i></i>{{ page.category | default: "战术攻略" }}</span>
+            {% if page.category_en %}<span class="post-hero__cat-en">{{ page.category_en }}</span>{% endif %}
+          </div>
+          <h1>{{ page.title }}</h1>
+          {% if page.subtitle %}<p class="post-hero__subtitle">{{ page.subtitle }}</p>{% endif %}
+          <div class="post-hero__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>{{ page.date | date: "%Y.%m.%d" }}</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>约 {{ page.reading_time | default: 20 }} 分钟阅读</span>
+            {% if page.author %}<span><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>作者 {{ page.author }}</span>{% endif %}
+            <span><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>Git-Wiki 文章</span>
+          </div>
+        </div>
+        <div class="page-hero__actions page-hero__actions--post">
+          <a class="btn btn--gold" href="{{ repo }}/edit/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑本文</a>
+          <a class="btn btn--ghost-light" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>发表新文章</a>
+          <div class="page-hero__mini-actions">
+            <a class="icon-link" href="{{ repo }}/commits/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>历史</a>
+            <a class="icon-link" href="{{ repo }}/blob/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>源码</a>
+            <a class="icon-link icon-link--danger" href="{{ repo }}/delete/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer" data-confirm="删除文章《{{ page.title | escape }}》？将打开 GitHub 删除页面，确认提交后这篇文章会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>删除</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar" data-reading-bar></span></div>
+
+  <section class="section section--light article-section">
+    <div class="container article-layout{% if page.toc == false %} article-layout--no-toc{% endif %}">
+      <aside class="article-aside">
+        <details class="toc-card" open>
+          <summary><span><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>本文目录</span><svg class="icon toc-card__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+          <nav class="toc-nav" data-toc aria-label="本文目录"></nav>
+        </details>
+        <div class="aside-card">
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>文章操作</h2>
+          <div class="aside-card__links">
+            <a href="{{ repo }}/edit/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑本文</a>
+            <a href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>发表新文章</a>
+            <a href="{{ repo }}/commits/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>查看变更历史</a>
+            <a href="{{ repo }}/blob/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>查看 Markdown 源码</a>
+            <a class="is-danger" href="{{ repo }}/delete/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer" data-confirm="删除文章《{{ page.title | escape }}》？将打开 GitHub 删除页面，确认提交后这篇文章会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>删除本文</a>
+          </div>
+          <a class="aside-card__back" href="{{ '/blog/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>返回战术百科</a>
+        </div>
+      </aside>
+      <article class="article-card">
+        <div class="article-body" id="article-content" data-article>{{ content }}</div>
+        <footer class="article-footer">
+          <div class="article-footer__info">
+            <span class="article-footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>战术百科 · {{ page.category | default: "攻略" }}</span>
+            <p>本文由 {{ page.author | default: "云母刀刀社" }} 撰写，基于 {{ page.date | date: "%Y.%m.%d" }} 时的游戏版本与实战经验。欢迎在 GitHub 上补充、修订或分享你的理解。</p>
+          </div>
+          <div class="article-footer__actions">
+            <a class="btn btn--ghost-dark btn--sm" href="{{ repo }}/edit/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑本文</a>
+            <a class="btn btn--ghost-dark btn--sm" href="{{ '/blog/' | relative_url }}">全部攻略</a>
+          </div>
+        </footer>
+        {% if prev_post or next_post %}
+        <nav class="article-pager" aria-label="系列文章导航">
+          {% if prev_post %}
+          <a class="article-pager__item article-pager__item--prev" href="{{ prev_post.url | relative_url }}">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>上一篇</span>
+            <strong>{{ prev_post.title }}</strong>
+            <small>{{ prev_post.subtitle }}</small>
+          </a>
+          {% else %}<span class="article-pager__spacer"></span>{% endif %}
+          {% if next_post %}
+          <a class="article-pager__item article-pager__item--next" href="{{ next_post.url | relative_url }}">
+            <span>下一篇<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            <strong>{{ next_post.title }}</strong>
+            <small>{{ next_post.subtitle }}</small>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+</main>

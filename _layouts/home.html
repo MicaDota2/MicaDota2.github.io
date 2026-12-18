@@ -1,0 +1,353 @@
+---
+layout: default
+body_class: page-home
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign hero = site.data.home.hero %}
+{% assign about = site.data.home.about %}
+{% assign roster = site.data.home.roster %}
+{% assign guides_data = site.data.home.guides %}
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid"></div>
+      <div class="hero__glow hero__glow--red"></div>
+      <div class="hero__glow hero__glow--gold"></div>
+      <div class="hero__watermark">MICA</div>
+      <div class="embers">
+        <i style="--x:6%;--d:11s;--dl:-2s;--s:3px"></i>
+        <i style="--x:14%;--d:9s;--dl:-5s;--s:2px"></i>
+        <i style="--x:23%;--d:13s;--dl:-1s;--s:4px"></i>
+        <i style="--x:34%;--d:10s;--dl:-7s;--s:2px"></i>
+        <i style="--x:44%;--d:12s;--dl:-3s;--s:3px"></i>
+        <i style="--x:55%;--d:9s;--dl:-6s;--s:2px"></i>
+        <i style="--x:63%;--d:14s;--dl:-4s;--s:4px"></i>
+        <i style="--x:72%;--d:11s;--dl:-8s;--s:3px"></i>
+        <i style="--x:81%;--d:10s;--dl:-2s;--s:2px"></i>
+        <i style="--x:90%;--d:12s;--dl:-5s;--s:3px"></i>
+        <i style="--x:96%;--d:15s;--dl:-9s;--s:2px"></i>
+      </div>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__kicker"><span class="hero__kicker-line"></span>{{ hero.eyebrow }}<span class="hero__kicker-dot"></span><span>EST. 2021.07.23</span></p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-cn">{{ hero.title_cn }}</span>
+          <span class="hero__title-en">{{ hero.title_en }}</span>
+        </h1>
+        <p class="hero__lead">{{ hero.lead }}</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold btn--lg" href="{{ hero.primary_cta.url }}">{{ hero.primary_cta.label }} <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+          <a class="btn btn--ghost-light btn--lg" href="{{ hero.secondary_cta.url | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg> {{ hero.secondary_cta.label }}</a>
+        </div>
+        <div class="hero__stats" role="list">
+          {% for stat in site.data.home.stats %}
+            {% assign stat_value = stat.value %}
+            {% if stat.key == "roster" %}{% assign stat_value = site.data.roster.active | size %}
+            {% elsif stat.key == "tournaments" %}{% assign stat_value = site.data.tournaments | size %}
+            {% elsif stat.key == "guides" %}{% assign stat_value = site.posts | size %}{% endif %}
+            {% if stat.key == "roster" or stat.key == "tournaments" or stat.key == "guides" %}
+              {% if stat_value < 10 %}{% assign stat_display = stat_value | prepend: "0" %}{% else %}{% assign stat_display = stat_value %}{% endif %}
+            {% else %}{% assign stat_display = stat_value %}{% endif %}
+          <div class="hero-stat" role="listitem">
+            <strong class="hero-stat__value">{{ stat_display }}</strong>
+            <span class="hero-stat__label">{{ stat.label }}<small>{{ stat.en }}</small></span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="hero__visual">
+        {% include crest.html %}
+      </div>
+    </div>
+    <div class="hero__ticker" aria-hidden="true">
+      <div class="ticker__track">
+        {% for i in (1..2) %}
+        <div class="ticker__group">
+          <span class="ticker__item">MICA DOTA II</span><span class="ticker__sep">✦</span>
+          <span class="ticker__item">散爆网络 · 云母刀刀社</span><span class="ticker__sep">✦</span>
+          <span class="ticker__item">EST. 2021.07.23</span><span class="ticker__sep">✦</span>
+          <span class="ticker__item">ROSHAN → AEGIS → RAMPAGE</span><span class="ticker__sep">✦</span>
+          <span class="ticker__item">CARRY · MID · OFF LANE · SUPPORT</span><span class="ticker__sep">✦</span>
+          <span class="ticker__item">云母 MINOR</span><span class="ticker__sep">✦</span>
+          <span class="ticker__item">MICA INVITATIONAL</span><span class="ticker__sep">✦</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section section--light about" id="about">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">{{ about.eyebrow }}</span>
+        <div class="section-head__row">
+          <h2 class="section-head__title">{{ about.title }}</h2>
+          <div class="section-head__side"><p>{{ about.intro }}</p></div>
+        </div>
+      </div>
+      <div class="about__grid">
+        <figure class="about-quote" data-reveal>
+          <span class="about-quote__mark" aria-hidden="true">“</span>
+          <blockquote>{{ about.quote }}</blockquote>
+          <figcaption>— {{ about.quote_author }}</figcaption>
+          <div class="about-quote__stamp">
+            <img src="{{ '/assets/img/mark.svg' | relative_url }}" width="34" height="34" alt="">
+            <span><strong>MICA DOTA II</strong><small>EST. 2021 · SUNBORN NETWORK</small></span>
+          </div>
+        </figure>
+        <div class="about-values">
+          {% for value in about.values %}
+          <article class="value-card" data-reveal style="--delay:{{ forloop.index0 | times: 0.08 }}s">
+            <div class="value-card__top">
+              <span class="value-card__no">{{ value.no }}</span>
+              <span class="value-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ value.icon }}"></use></svg></span>
+            </div>
+            <h3>{{ value.title }}</h3>
+            <p>{{ value.text }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="resources" data-reveal>
+        <div class="resources__head">
+          <h3>{{ about.resources_title }}</h3>
+          <span>{{ about.resources_en }}</span>
+        </div>
+        <div class="resources__grid">
+          {% for item in about.resources %}
+          <a class="resource-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+            <span class="resource-link__icon"><svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"></use></svg></span>
+            <span class="resource-link__body"><strong>{{ item.title }}</strong><small>{{ item.desc }}</small></span>
+            <span class="resource-link__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOURNAMENTS ============ -->
+  <section class="section section--dark events" id="honors">
+    <div class="container">
+      <div class="section-head section-head--light" data-reveal>
+        <span class="eyebrow">02 — HALL OF CHAMPIONS</span>
+        <div class="section-head__row">
+          <h2 class="section-head__title">三届自办赛事，<br><span class="text-gold">一部社团编年史。</span></h2>
+          <div class="section-head__side"><p>从第一届云母 Minor 到云母 Dota2 邀请赛，我们把业余比赛认真办成了有赛制、有直播、有录像的正式赛事。</p></div>
+        </div>
+      </div>
+      <div class="events__grid">
+        {% for event in site.data.tournaments %}
+        <article class="event-card" data-reveal style="--delay:{{ forloop.index0 | times: 0.1 }}s">
+          <div class="event-card__media">
+            <img class="event-card__bg" src="{{ event.image | relative_url }}" alt="" aria-hidden="true" loading="lazy">
+            <img class="event-card__poster" src="{{ event.image | relative_url }}" alt="{{ event.image_alt }}" loading="lazy">
+            <span class="event-card__code">{{ event.code }}<small>{{ event.year }}</small></span>
+            <span class="event-card__badge">{{ event.badge }}</span>
+            <span class="event-card__watermark" aria-hidden="true">{{ event.code }}</span>
+          </div>
+          <div class="event-card__body">
+            <p class="event-card__en">{{ event.title_en }}</p>
+            <h3 class="event-card__title">{{ event.title }}</h3>
+            {% if event.champion and event.champion != "" %}<p class="event-card__champion"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg>{{ event.champion }}</p>{% endif %}
+            <ul class="event-card__facts">
+              {% for fact in event.facts %}<li>{{ fact }}</li>{% endfor %}
+            </ul>
+            <p class="event-card__desc">{{ event.description }}</p>
+            <div class="event-card__links">
+              {% for link in event.links %}
+              {% if link.platform == "wiki" %}
+              <a class="source-link source-link--wiki" href="{{ link.url | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>{{ link.label }}</a>
+              {% else %}
+              <a class="source-link source-link--{{ link.platform }}" href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-{{ link.platform }}"></use></svg>{{ link.label }}</a>
+              {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="events__foot" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> 所有赛事均由社团成员自发组织 · 赛事档案持续更新中</p>
+    </div>
+  </section>
+
+  <!-- ============ ROSTER ============ -->
+  <section class="section section--light roster" id="roster">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">{{ roster.eyebrow }}</span>
+        <div class="section-head__row">
+          <h2 class="section-head__title">{{ roster.title }}</h2>
+          <div class="section-head__side"><p>{{ roster.note }}</p></div>
+        </div>
+      </div>
+      <div class="roster__toolbar" data-reveal>
+        <label class="roster-search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" id="roster-search" data-roster-search placeholder="搜索选手 ID 或段位…" aria-label="搜索选手 ID 或段位" autocomplete="off">
+          <button class="roster-search__clear" type="button" data-roster-clear hidden aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        </label>
+        <p class="roster__count" aria-live="polite"><strong data-roster-count>{{ site.data.roster.active | size }}</strong><span data-roster-count-suffix> 位现役选手</span><span class="dot-sep"></span><span>{{ site.data.roster.alumni | size }} 位转会选手</span></p>
+      </div>
+      <div class="roster__grid" data-roster-grid>
+        {% for member in site.data.roster.active %}
+        <article class="player-card" data-player data-name="{{ member.name | downcase | escape }}" data-rank="{{ member.rank | downcase | escape }}">
+          <div class="player-card__avatar-wrap">
+            <img class="player-card__avatar" src="{{ member.avatar | relative_url }}" alt="{{ member.name }} 的头像" width="184" height="184" loading="lazy">
+            {% if member.role %}<span class="player-card__role"><svg class="icon" aria-hidden="true"><use href="#i-crown"></use></svg>{{ member.role }}</span>{% endif %}
+          </div>
+          <div class="player-card__body">
+            <h3 class="player-card__name">{{ member.name }}</h3>
+            <span class="rank rank--{{ member.rank_key }}"><i class="rank__dot"></i>{{ member.rank }}</span>
+          </div>
+        </article>
+        {% endfor %}
+        <a class="join-card" href="{{ roster.join_url }}" target="_blank" rel="noopener noreferrer" data-roster-join>
+          <span class="join-card__plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+          <strong>{{ roster.join_title }}</strong>
+          <p>{{ roster.join_text }}</p>
+          <span class="join-card__link">{{ roster.join_link }} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+      </div>
+      <div class="roster__empty" data-roster-empty hidden>
+        <p>没有找到匹配的选手，换个 ID 或段位试试。</p>
+        <button class="btn btn--ghost-dark btn--sm" type="button" data-roster-reset>清空搜索条件</button>
+      </div>
+      <div class="alumni" data-reveal>
+        <div class="alumni__head">
+          <div>
+            <span class="eyebrow">ALUMNI · TRANSFERRED PLAYERS</span>
+            <h3>{{ roster.alumni_title }}</h3>
+          </div>
+          <p>{{ roster.alumni_note }}</p>
+        </div>
+        <div class="alumni__grid">
+          {% for member in site.data.roster.alumni %}
+          <article class="alumni-card">
+            <img src="{{ member.avatar | relative_url }}" alt="{{ member.name }} 的头像" width="72" height="72" loading="lazy">
+            <div class="alumni-card__body">
+              <h4>{{ member.name }}</h4>
+              <span class="rank rank--{{ member.rank_key }}"><i class="rank__dot"></i>{{ member.rank }}</span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIELD MANUAL ============ -->
+  <section class="section section--sand guides" id="guides">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">{{ guides_data.eyebrow }}</span>
+        <div class="section-head__row">
+          <h2 class="section-head__title">{{ guides_data.title }}</h2>
+          <div class="section-head__side">
+            <p>{{ guides_data.note }}</p>
+            <a class="text-link text-link--dark" href="{{ '/blog/' | relative_url }}">全部攻略 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+      {% assign guide_posts = site.posts | where: "featured", true | sort: "order" %}
+      <div class="guides__grid">
+        {% for post in guide_posts %}
+        <article class="guide-card guide-card--{{ post.accent | default: 'gold' }}" data-reveal style="--delay:{{ forloop.index0 | times: 0.08 }}s">
+          <div class="guide-card__top">
+            <span class="guide-card__index" aria-hidden="true">0{{ forloop.index }}</span>
+            <span class="guide-card__cat"><i></i>{{ post.category }}<small>{{ post.category_en }}</small></span>
+          </div>
+          <h3 class="guide-card__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p class="guide-card__sub">{{ post.subtitle }}</p>
+          <p class="guide-card__desc">{{ post.description }}</p>
+          <div class="guide-card__foot">
+            <span class="guide-card__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>{{ post.reading_time }} 分钟阅读<span class="dot-sep"></span>{{ post.date | date: "%Y.%m.%d" }}</span>
+            <a class="guide-card__more" href="{{ post.url | relative_url }}" aria-label="阅读《{{ post.title | escape }}》">阅读全文 <span class="circle-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="guides__cta" data-reveal>
+        <p><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> 有想分享的心得？战术百科对社团所有成员开放投稿。</p>
+        <a class="text-link text-link--dark" href="{{ repo }}/new/{{ branch }}?filename={{ site.post_folder | default: '_posts' }}/" target="_blank" rel="noopener noreferrer" data-new-post>投稿一篇攻略 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WIKI HUB ============ -->
+  <section class="section section--dark wiki-hub" id="wiki">
+    <div class="container">
+      <div class="section-head section-head--light" data-reveal>
+        <span class="eyebrow">05 — GUILD ARCHIVE</span>
+        <div class="section-head__row">
+          <h2 class="section-head__title">一本共同维护的<br><span class="text-gold">社团档案。</span></h2>
+          <div class="section-head__side"><p>社团 Wiki 由 Git 驱动：每一页都是仓库里的 Markdown 文件，可随时查看、编辑、追溯历史或新建页面。让每一次更新都有迹可循。</p></div>
+        </div>
+      </div>
+      <div class="wiki-hub__grid">
+        <div class="wiki-hub__list" data-reveal>
+          {% assign wiki_pages = site.pages | where: "layout", "wiki" %}
+          {% if wiki_pages.size > 0 %}
+          {% for wp in wiki_pages %}
+          <article class="wiki-card">
+            <div class="wiki-card__top">
+              <span class="wiki-card__file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>{{ wp.path }}</span>
+              {% if wp.date %}<span class="wiki-card__date">{{ wp.date | date: "%Y.%m.%d" }}</span>{% endif %}
+            </div>
+            <h3><a href="{{ wp.url | relative_url }}">{{ wp.title | default: wp.name | replace: ".md", "" }}</a></h3>
+            {% if wp.description %}<p>{{ wp.description }}</p>{% endif %}
+            <div class="wiki-card__foot">
+              <a class="btn btn--gold btn--sm" href="{{ wp.url | relative_url }}">查看页面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <div class="wiki-card__tools">
+                <a class="tool-link" href="{{ repo }}/edit/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="编辑此页面"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+                <a class="tool-link" href="{{ repo }}/commits/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="查看变更历史"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+                <a class="tool-link" href="{{ repo }}/blob/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="查看 Markdown 源码"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg><span>源码</span></a>
+                <a class="tool-link tool-link--danger" href="{{ repo }}/delete/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="删除此页面" data-confirm="删除「{{ wp.title | default: wp.name | escape }}」？将打开 GitHub 删除页面，确认提交后该页面会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>删除</span></a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+          {% else %}
+          <div class="wiki-empty">
+            <p>还没有 Wiki 页面，创建第一页，记录社团的第一段档案。</p>
+            <a class="btn btn--gold btn--sm" href="{{ repo }}/new/{{ branch }}?filename={{ site.wiki_folder | default: 'wiki' }}/" target="_blank" rel="noopener noreferrer" data-new-wiki>新建 Wiki 页面</a>
+          </div>
+          {% endif %}
+        </div>
+        <aside class="workflow-card" data-reveal>
+          <div class="workflow-card__head">
+            <span class="workflow-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg></span>
+            <div><span class="eyebrow eyebrow--light">GIT-WIKI WORKFLOW</span><h3>像写文档一样，维护整个站点。</h3></div>
+          </div>
+          <ol class="workflow-steps">
+            <li><span>01</span><div><strong>新建或编辑</strong><p>使用 GitHub 网页编辑器修改 Markdown 源文件，或直接新建页面。</p></div></li>
+            <li><span>02</span><div><strong>提交 Commit</strong><p>写清变更说明，每一次修改都会保留完整的历史记录。</p></div></li>
+            <li><span>03</span><div><strong>自动构建发布</strong><p>GitHub Pages 自动重新构建，稍等片刻全站即刻生效。</p></div></li>
+          </ol>
+          <div class="code-window">
+            <div class="code-window__bar"><span class="code-window__dots"><i></i><i></i><i></i></span><span>wiki/新页面.md</span><button class="code-window__copy" type="button" data-copy-target="#wiki-template"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制模板</span></button></div>
+            <pre><code id="wiki-template">---
+title: 新页面标题
+description: 用一句话概括这个页面
+is_wiki_page: true
+---
+
+# 新页面标题
+
+在这里写下正文。支持 Markdown 表格、图片与 HTML。</code></pre>
+          </div>
+          <div class="workflow-card__actions">
+            <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ site.wiki_folder | default: 'wiki' }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> 新建 Wiki 页面</a>
+            <a class="btn btn--ghost-light" href="{{ '/manage/' | relative_url }}">进入内容管理 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <p class="workflow-card__note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg> 需要 <code>MicaDota2/homepage</code> 仓库写入权限 · 支持 Markdown 与 HTML 混排</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>

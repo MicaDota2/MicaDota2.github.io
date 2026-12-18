@@ -1,0 +1,71 @@
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign is_blog = false %}{% if page.layout == "post" or page.url contains "/blog" %}{% assign is_blog = true %}{% endif %}
+{% assign is_wiki = false %}{% if page.layout == "wiki" or page.url == "/wiki/" %}{% assign is_wiki = true %}{% endif %}
+<header class="site-header" id="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="云母刀刀社首页">
+      <img class="brand__mark" src="{{ '/assets/img/mark.svg' | relative_url }}" width="42" height="42" alt="">
+      <span class="brand__text">
+        <span class="brand__cn">{{ site.title }}</span>
+        <span class="brand__en">{{ site.title_en }} · EST. 2021</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link{% if page.url == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}" data-nav="home">首页</a>
+      <a class="nav-link" href="{{ '/' | relative_url }}#honors" data-nav="honors">赛事荣誉</a>
+      <a class="nav-link" href="{{ '/' | relative_url }}#roster" data-nav="roster">选手名册</a>
+      <a class="nav-link{% if is_blog %} is-active{% endif %}" href="{{ '/blog/' | relative_url }}" data-nav="guides">战术百科</a>
+      <a class="nav-link{% if is_wiki %} is-active{% endif %}" href="{{ '/wiki/' | relative_url }}" data-nav="wiki">社团 Wiki</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="search-trigger" type="button" data-search-open aria-label="搜索全站（快捷键 Ctrl+K）">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <span class="search-trigger__label">搜索</span>
+        <kbd class="search-trigger__kbd">⌘K</kbd>
+      </button>
+      <a class="btn btn--header" href="{{ '/manage/' | relative_url }}">
+        <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+        <span>内容管理</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="mobile-nav" aria-expanded="false" aria-label="打开导航菜单">
+        <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" hidden>
+  <div class="mobile-nav__backdrop" data-menu-close></div>
+  <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="mobile-nav__head">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img class="brand__mark" src="{{ '/assets/img/mark.svg' | relative_url }}" width="38" height="38" alt="">
+        <span class="brand__text"><span class="brand__cn">{{ site.title }}</span><span class="brand__en">{{ site.title_en }}</span></span>
+      </a>
+      <button class="icon-btn" type="button" data-menu-close aria-label="关闭导航菜单"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <nav class="mobile-nav__links" aria-label="移动端导航">
+      <a href="{{ '/' | relative_url }}"><span class="mobile-nav__no">01</span>首页<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/' | relative_url }}#honors"><span class="mobile-nav__no">02</span>赛事荣誉<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/' | relative_url }}#roster"><span class="mobile-nav__no">03</span>选手名册<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/blog/' | relative_url }}"><span class="mobile-nav__no">04</span>战术百科<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/wiki/' | relative_url }}"><span class="mobile-nav__no">05</span>社团 Wiki<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+      <a href="{{ '/manage/' | relative_url }}"><span class="mobile-nav__no">06</span>内容管理<span class="mobile-nav__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+    </nav>
+    <div class="mobile-nav__tools">
+      <button class="btn btn--ghost-light btn--block" type="button" data-search-open>
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>搜索全站
+      </button>
+      <a class="btn btn--gold btn--block" href="{{ '/' | relative_url }}#roster">
+        <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>认识我们的选手
+      </a>
+    </div>
+    <div class="mobile-nav__foot">
+      <span>EST. 2021.07.23</span><span>散爆网络 · Dota2 兴趣社团</span>
+    </div>
+  </div>
+</div>

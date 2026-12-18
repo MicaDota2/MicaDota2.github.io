@@ -1,7 +1,9 @@
-If you want to send a pull request to our project and github editor is not enough, then you can:
+# 参与维护
 
-1. Fork or copy this repository
+欢迎社团成员一起维护这个站点。
 
-2. clone on your local environment and run your git-wiki installation following [this guide](https://help.github.com/articles/setting-up-your-github-pages-site-locally-with-jekyll/)
+1. 日常更新（新增 / 编辑 / 删除 Wiki 页面、发布攻略）：直接打开站点的 `/manage/` 内容维护中心，或在 GitHub 仓库中修改对应文件并提交 Commit。
+2. 较大的改版或样式调整：Fork 本仓库 → 在本地修改 → 提 Pull Request。
+3. 新增或修改内容前，建议先阅读根目录 `README.md` 中的「内容维护」章节，了解 front matter 字段与图片路径约定。
 
-3. do your changes, push on your fork and create a Pull Request for us
+提交信息请尽量写清楚改了什么页面、为什么修改，方便以后在历史记录中查找。

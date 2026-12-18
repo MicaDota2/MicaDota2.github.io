@@ -1,0 +1,66 @@
+- code: S3
+  year: '2022'
+  title: 第三届云母Dota2邀请赛
+  title_en: MICA DOTA 2 INVITATIONAL
+  badge: 2022 · 7月开赛
+  image: /img/inpost/202107/main_page/zbfm_结果.png
+  image_alt: 第三届云母Dota2邀请赛主视觉
+  facts:
+    - 4 支战队
+    - 20 名选手
+    - 队长积分抢购
+  champion: ''
+  description: 继前两届比赛的成功举行，积累了大量的成功的、优秀的经验，组织了这次比赛。这一届比赛，提前预告了九个月以上，本来计划是六月开始比赛的，但由于上海疫情的隔离，影响到了大家游戏热情。为了不让赛事流产，在七月正式开赛。这次参赛的选手，在比赛举行前，都通过了当前赛季的定级赛产生了新的段位，通过报名、积分定价，队长积分抢购选手等机制，将20名参赛的选手，分配成了四支队伍参赛。从2022年7月9日起，开始了第一轮比赛。目前比赛还在进行中……
+  links:
+    - label: B站直播间
+      url: https://live.bilibili.com/3242526?visit_id=2hde9xnuuhm0
+      platform: bilibili
+    - label: YouTube 直播间
+      url: https://www.youtube.com/channel/UCkT7EDVTSslICIn0Ho-fi5g
+      platform: youtube
+    - label: Twitch 直播间
+      url: https://www.twitch.tv/acghongniu
+      platform: twitch
+- code: S2
+  year: '2021'
+  title: 第二届云母Dota2邀请赛
+  title_en: MICA INVITATIONAL · THE 2ND
+  badge: 2021 · 双败淘汰
+  image: /img/inpost/202107/main_page/云母DOTA2邀请赛.jpg
+  image_alt: 第二届云母Dota2邀请赛海报
+  facts:
+    - 4 支战队
+    - 20 名选手
+    - 双败淘汰赛制
+  champion: 冠军 · 我的超哥
+  description: 这是云母刀刀社首次尝试模仿专业的Dota赛事的流程和规则，举办的业余赛事。通过邀请的方式，组织了社团群内的20名选手，通过roll点分配战力的方式，组织了四支队伍参赛。从2021年11月27日起，连续的三周的周末，通过双败淘汰赛制，举办了六组比赛。2021年12月12日20点，“ElephantDotaGaming”决赛对阵“我的超哥”，最终“我的超哥”队以2：0的成绩，成功取得本次比赛的冠军，辉煌的赛绩被记录在刀刀社活动文档中。
+  links:
+    - label: B站赛事录像
+      url: https://www.bilibili.com/medialist/play/1331609?from=space&business=space_series&business_id=714746
+      platform: bilibili
+    - label: YouTube 录像
+      url: https://www.youtube.com/watch?v=-kUK38RsHQo&list=PLHDmdJSAdxtxknSZcIe4EZMmhGmbZ4kOV&ab_channel=%E7%B2%89%E7%89%9B
+      platform: youtube
+    - label: 赛事 Wiki
+      url: /2ndMITIntroduce
+      platform: wiki
+- code: S1
+  year: '2021'
+  title: 第一届云母 Minor
+  title_en: MICA MINOR · CHAPTER ONE
+  badge: 2021 · 线上 BO3
+  image: /img/inpost/202107/main_page/云母MINOR.jpg
+  image_alt: 第一届云母 Minor 海报
+  facts:
+    - 2 支战队
+    - 10 名选手
+    - 完整 BO3
+  champion: 冠军 · 自愿加班队
+  description: 2021年9月5日19时30分，云母刀刀社第一届云母Minor赛事通过线上的方式顺利举行完毕。群内十位玩家通过roll点分配战力的方式，组成了自愿加班队和顺风就浪队。经过紧张刺激的完整BO3赛事，自愿加班队的五位选手获得了首届赛事的胜利，辉煌的赛绩被记录在刀刀社活动文档中。
+  links:
+    - label: B站赛事录像
+      url: https://www.bilibili.com/video/BV1Vv411P7EX
+      platform: bilibili
+    - label: YouTube 录像
+      url: https://www.youtube.com/watch?v=jl7DksYicIs&t=6103s&ab_channel=%E7%B2%89%E7%89%9B
+      platform: youtube

@@ -1,0 +1,244 @@
+---
+layout: default
+title: 内容管理
+description: 云母刀刀社内容维护中心：管理 Wiki 页面、战术攻略与站点数据，延续 Git-Wiki 的协作方式。
+permalink: /manage/
+search_title: 内容管理
+search_summary: 维护 Wiki 页面、攻略文章、选手名册与站点配置。
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign wiki_folder = site.wiki_folder | default: "wiki" %}
+{% assign post_folder = site.post_folder | default: "_posts" %}
+{% assign wiki_pages = site.pages | where: "layout", "wiki" %}
+{% assign posts = site.posts | sort: "order" %}
+<main id="main">
+  <section class="page-hero page-hero--compact page-hero--manage">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <span aria-current="page">内容管理</span>
+      </nav>
+      <div class="page-hero__row">
+        <div class="page-hero__copy">
+          <span class="eyebrow eyebrow--light">CONTENT STUDIO · 内容管理</span>
+          <h1>内容维护中心</h1>
+          <p class="page-hero__desc">延续 Git-Wiki 的协作方式：在 GitHub 上编辑、提交，站点自动更新。这里集中了所有页面、文章与站点数据的查看、新建、编辑、历史与删除入口。</p>
+          <div class="page-hero__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>{{ site.repository_url | remove: "https://github.com/" }}</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>分支 {{ branch }}</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>需要仓库写入权限</span>
+          </div>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Wiki 页面</a>
+          <a class="btn btn--ghost-light" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>发表新文章</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light manage-section">
+    <div class="container">
+      <div class="manage-stats" data-reveal>
+        <div class="manage-stat"><span>Wiki 页面</span><strong>{{ wiki_pages | size }}</strong><small>wiki/*.md</small></div>
+        <div class="manage-stat"><span>攻略文章</span><strong>{{ posts | size }}</strong><small>_posts/*.md</small></div>
+        <div class="manage-stat"><span>数据文件</span><strong>3</strong><small>_data/*.yml</small></div>
+        <div class="manage-stat"><span>发布方式</span><strong class="manage-stat__text">GitHub Pages</strong><small>提交后自动构建</small></div>
+      </div>
+
+      <div class="notice" data-reveal>
+        <span class="notice__icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+        <div><strong>开始之前：</strong>请确认你拥有 <code>MicaDota2/homepage</code> 仓库的写入权限。点击「编辑 / 新建 / 删除」会打开 GitHub 网页，提交 Commit 后 GitHub Pages 通常会在 1–3 分钟内自动重新部署全站。</div>
+      </div>
+
+      <!-- Wiki pages -->
+      <section class="manage-panel" id="wiki-pages" aria-labelledby="manage-wiki-title" data-reveal>
+        <div class="manage-panel__head">
+          <div class="manage-panel__title">
+            <span class="manage-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+            <div><h2 id="manage-wiki-title">Wiki 页面</h2><p>存放在 <code>wiki/</code> 目录，自动生成 <code>/文件名</code> 短链接。</p></div>
+          </div>
+          <a class="btn btn--ink btn--sm" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建页面</a>
+        </div>
+        {% if wiki_pages.size > 0 %}
+        <div class="manage-table" role="table" aria-label="Wiki 页面列表">
+          <div class="manage-table__head" role="row"><span role="columnheader">页面</span><span role="columnheader">文件</span><span role="columnheader">操作</span></div>
+          {% for wp in wiki_pages %}
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell">
+              <span class="manage-row__badge"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+              <div><a href="{{ wp.url | relative_url }}"><strong>{{ wp.title | default: wp.name | replace: ".md", "" }}</strong></a><small>{{ wp.description | default: "Wiki 页面" | strip_html | truncate: 56 }}</small></div>
+            </div>
+            <div class="manage-row__path" role="cell"><code>{{ wp.path }}</code>{% if wp.date %}<small>{{ wp.date | date: "%Y.%m.%d" }}</small>{% endif %}</div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip action-chip--view" href="{{ wp.url | relative_url }}" title="查看页面"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="编辑页面"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="变更历史"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="查看源码"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg><span>源码</span></a>
+              <a class="action-chip action-chip--danger" href="{{ repo }}/delete/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="删除页面" data-confirm="删除「{{ wp.title | default: wp.name | escape }}」？将打开 GitHub 删除页面，确认提交后该页面会从站点移除，但历史记录仍可找回。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>删除</span></a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state empty-state--compact"><p>还没有 Wiki 页面，点击右上角「新建页面」创建第一页。</p></div>
+        {% endif %}
+      </section>
+
+      <!-- Posts -->
+      <section class="manage-panel" id="posts" aria-labelledby="manage-posts-title" data-reveal>
+        <div class="manage-panel__head">
+          <div class="manage-panel__title">
+            <span class="manage-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+            <div><h2 id="manage-posts-title">战术百科文章</h2><p>存放在 <code>_posts/</code> 目录，文件名为 <code>YYYY-MM-DD-标题.md</code>。</p></div>
+          </div>
+          <a class="btn btn--ink btn--sm" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>发表新文章</a>
+        </div>
+        {% if posts.size > 0 %}
+        <div class="manage-table" role="table" aria-label="攻略文章列表">
+          <div class="manage-table__head" role="row"><span role="columnheader">文章</span><span role="columnheader">文件</span><span role="columnheader">操作</span></div>
+          {% for post in posts %}
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell">
+              <span class="manage-row__badge manage-row__badge--post"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+              <div><a href="{{ post.url | relative_url }}"><strong>{{ post.title }}</strong></a><small>{{ post.subtitle | default: post.description | strip_html | truncate: 56 }}</small></div>
+            </div>
+            <div class="manage-row__path" role="cell"><code>{{ post.path }}</code><small>{{ post.date | date: "%Y.%m.%d" }} · {{ post.reading_time | default: 20 }} 分钟</small></div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip action-chip--view" href="{{ post.url | relative_url }}" title="查看文章"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer" title="编辑文章"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer" title="变更历史"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer" title="查看源码"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg><span>源码</span></a>
+              <a class="action-chip action-chip--danger" href="{{ repo }}/delete/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer" title="删除文章" data-confirm="删除文章《{{ post.title | escape }}》？将打开 GitHub 删除页面，确认提交后这篇文章会从站点移除，但历史记录仍可找回。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>删除</span></a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state empty-state--compact"><p>还没有攻略文章，点击右上角「发表新文章」写下第一篇。</p></div>
+        {% endif %}
+      </section>
+
+      <!-- Data & config -->
+      <section class="manage-panel" id="data" aria-labelledby="manage-data-title" data-reveal>
+        <div class="manage-panel__head">
+          <div class="manage-panel__title">
+            <span class="manage-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+            <div><h2 id="manage-data-title">站点数据与配置</h2><p>修改首页文案、赛事卡片、选手名册或全站设置。</p></div>
+          </div>
+        </div>
+        <div class="manage-table manage-table--data" role="table" aria-label="站点数据文件列表">
+          <div class="manage-table__head" role="row"><span role="columnheader">内容</span><span role="columnheader">文件</span><span role="columnheader">操作</span></div>
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell"><span class="manage-row__badge manage-row__badge--data"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></span><div><strong>首页文案</strong><small>Hero 标题与简介、社团价值卡片、文档入口、名册与攻略区标题</small></div></div>
+            <div class="manage-row__path" role="cell"><code>_data/home.yml</code><small>YAML</small></div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/_data/home.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/_data/home.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/_data/home.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+            </div>
+          </div>
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell"><span class="manage-row__badge manage-row__badge--data"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg></span><div><strong>赛事档案</strong><small>三届赛事的标题、海报、徽章、描述与直播/录像链接</small></div></div>
+            <div class="manage-row__path" role="cell"><code>_data/tournaments.yml</code><small>YAML</small></div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/_data/tournaments.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/_data/tournaments.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/_data/tournaments.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+            </div>
+          </div>
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell"><span class="manage-row__badge manage-row__badge--data"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><div><strong>选手名册</strong><small>现役与转会选手的 ID、头像路径、段位与身份标记</small></div></div>
+            <div class="manage-row__path" role="cell"><code>_data/roster.yml</code><small>YAML</small></div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/_data/roster.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/_data/roster.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/_data/roster.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+            </div>
+          </div>
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell"><span class="manage-row__badge manage-row__badge--data"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><div><strong>首页版块结构</strong><small>首页各板块的顺序、布局与模板（Hero / 简介 / 赛事 / 名册 / 攻略 / Wiki）</small></div></div>
+            <div class="manage-row__path" role="cell"><code>_layouts/home.html</code><small>Liquid + HTML</small></div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/_layouts/home.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/_layouts/home.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/_layouts/home.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+            </div>
+          </div>
+          <div class="manage-row" role="row">
+            <div class="manage-row__title" role="cell"><span class="manage-row__badge manage-row__badge--data"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span><div><strong>全站配置</strong><small>站点标题、描述、短链接规则、插件与 GitHub 仓库信息</small></div></div>
+            <div class="manage-row__path" role="cell"><code>_config.yml</code><small>YAML</small></div>
+            <div class="manage-row__actions" role="cell">
+              <a class="action-chip" href="{{ repo }}/blob/{{ branch }}/_config.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>查看</span></a>
+              <a class="action-chip" href="{{ repo }}/edit/{{ branch }}/_config.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+              <a class="action-chip" href="{{ repo }}/commits/{{ branch }}/_config.yml" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="manage-grid">
+        <section class="manage-guide" data-reveal>
+          <span class="eyebrow">TEMPLATES · 模板</span>
+          <h2>新建内容模板</h2>
+          <p class="manage-guide__desc">使用上方「新建」按钮时，会自动带上当天日期与对应模板；也可以直接复制下面的内容到 GitHub 新文件中。</p>
+          <div class="code-window code-window--light">
+            <div class="code-window__bar"><span class="code-window__dots"><i></i><i></i><i></i></span><span>wiki/新页面.md</span><button class="code-window__copy" type="button" data-copy-target="#tpl-wiki"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制模板</span></button></div>
+            <pre><code id="tpl-wiki">---
+title: 新页面标题
+description: 用一句话概括这个页面
+is_wiki_page: true
+---
+
+# 新页面标题
+
+在这里写下正文。支持 Markdown 表格、图片与 HTML。
+
+图片示例：![说明](/img/your-image.png)</code></pre>
+          </div>
+          <div class="code-window code-window--light">
+            <div class="code-window__bar"><span class="code-window__dots"><i></i><i></i><i></i></span><span>_posts/YYYY-MM-DD-文章标题.md</span><button class="code-window__copy" type="button" data-copy-target="#tpl-post"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>复制模板</span></button></div>
+            <pre><code id="tpl-post">---
+published: true
+featured: false
+title: 新文章标题
+subtitle: 一句话副标题
+description: 用于列表卡片与搜索的一句话摘要
+category: 战术心得
+category_en: NOTES
+accent: gold
+author: 你的名字
+date: YYYY-MM-DD 12:00:00 +0800
+order: 99
+reading_time: 10
+toc: true
+---
+
+# 新文章标题
+
+正文从这里开始……</code></pre>
+          </div>
+        </section>
+
+        <aside class="manage-tips" data-reveal>
+          <span class="eyebrow">CHECKLIST · 维护须知</span>
+          <h2>维护小贴士</h2>
+          <ul class="tip-list">
+            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>Wiki 页面</strong><span>文件放在 <code>wiki/</code>，访问地址是 <code>/文件名</code>（不带 <code>.md</code>）。缺少 front matter 时，标题会自动取第一个一级标题。</span></div></li>
+            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>攻略文章</strong><span>文件名必须是 <code>YYYY-MM-DD-标题.md</code>。<code>order</code> 越小越靠前；<code>reading_time</code> 是预计阅读分钟数；<code>featured: true</code> 才会出现在首页推荐位。</span></div></li>
+            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>图片与附件</strong><span>上传到仓库 <code>img/</code> 目录，在 Markdown 中建议用 <code>/img/路径</code> 绝对路径引用，页面内点击图片可放大查看。</span></div></li>
+            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>选手名册</strong><span>编辑 <code>_data/roster.yml</code>。<code>rank_key</code> 可选：<code>herald</code>、<code>guardian</code>、<code>crusader</code>、<code>archon</code>、<code>legend</code>、<code>legendary</code>、<code>ancient</code>、<code>divine</code>、<code>immortal</code>、<code>unranked</code>。</span></div></li>
+            <li><span class="tip-list__check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><strong>关于删除</strong><span>删除操作会打开 GitHub 的删除确认页，仍需在 GitHub 上提交才会生效；即使误删，也可以在仓库的提交历史中恢复。</span></div></li>
+          </ul>
+          <div class="manage-tips__links">
+            <a class="btn btn--ghost-dark btn--block" href="{{ repo }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>打开 GitHub 仓库</a>
+            <a class="btn btn--ghost-dark btn--block" href="{{ repo }}/commits/{{ branch }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>查看全部提交历史</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>

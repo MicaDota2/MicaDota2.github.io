@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign post_folder = site.post_folder | default: "_posts" %}
+{% assign posts = site.posts | sort: "order" %}
+{% assign total_minutes = 0 %}
+{% for p in posts %}{% assign rt = p.reading_time | default: 20 %}{% assign total_minutes = total_minutes | plus: rt %}{% endfor %}
+<main id="main">
+  <section class="page-hero page-hero--blog">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <span aria-current="page">战术百科</span>
+      </nav>
+      <div class="page-hero__row">
+        <div class="page-hero__copy">
+          <span class="eyebrow eyebrow--light">FIELD MANUAL · 战术百科</span>
+          <h1>把「看着打」，<br><span class="text-gold">拆成每一步。</span></h1>
+          <p class="page-hero__desc">由社团成员撰写的硬核 Dota2 长篇攻略。从对线细节、前期节奏到中期决策与出装逻辑，所有内容都来自实战复盘与长期思考。</p>
+          <div class="page-hero__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>{{ posts | size }} 篇长文攻略</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>合计约 {{ total_minutes }} 分钟阅读</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>社团成员共同维护</span>
+          </div>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>发表新文章</a>
+          <a class="btn btn--ghost-light" href="{{ '/manage/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>内容管理</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light blog-section">
+    <div class="container">
+      {% if posts.size > 0 %}
+      <div class="post-list">
+        {% for post in posts %}
+        <article class="post-row" data-reveal style="--delay:{{ forloop.index0 | times: 0.06 }}s">
+          <div class="post-row__index" aria-hidden="true">0{{ forloop.index }}</div>
+          <div class="post-row__main">
+            <div class="post-row__meta">
+              <span class="post-cat post-cat--{{ post.accent | default: 'gold' }}"><i></i>{{ post.category | default: "战术攻略" }}</span>
+              {% if post.category_en %}<span class="post-row__cat-en">{{ post.category_en }}</span>{% endif %}
+              <span class="post-row__dot"></span>
+              <span>{{ post.date | date: "%Y.%m.%d" }}</span>
+              <span class="post-row__dot"></span>
+              <span>{{ post.reading_time | default: 20 }} 分钟阅读</span>
+            </div>
+            <h2 class="post-row__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            {% if post.subtitle %}<p class="post-row__sub">{{ post.subtitle }}</p>{% endif %}
+            <p class="post-row__desc">{{ post.description }}</p>
+            <div class="post-row__actions">
+              <a class="btn btn--ink btn--sm" href="{{ post.url | relative_url }}">阅读全文 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <div class="post-row__tools">
+                <a class="tool-link tool-link--dark" href="{{ repo }}/edit/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>编辑</span></a>
+                <a class="tool-link tool-link--dark" href="{{ repo }}/commits/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg><span>历史</span></a>
+                <a class="tool-link tool-link--dark tool-link--danger" href="{{ repo }}/delete/{{ branch }}/{{ post.path }}" target="_blank" rel="noopener noreferrer" data-confirm="删除文章《{{ post.title | escape }}》？将打开 GitHub 删除页面，确认提交后这篇文章会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg><span>删除</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="post-row__side" aria-hidden="true">
+            <span class="post-row__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-state__icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+        <h2>战术百科还没有文章</h2>
+        <p>写下第一篇攻略，把「看着打」变成所有队友都能看懂的答案。</p>
+        <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>发表第一篇文章</a>
+      </div>
+      {% endif %}
+
+      <aside class="content-cta" data-reveal>
+        <div class="content-cta__icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></div>
+        <div class="content-cta__body">
+          <span class="eyebrow">CONTRIBUTE TO THE FIELD MANUAL</span>
+          <h2>把你的理解，也写进战术百科。</h2>
+          <p>无论是英雄心得、版本理解还是实战复盘，都欢迎投稿。文章以 Markdown 存放在 <code>_posts/</code> 目录下，提交后自动发布。</p>
+        </div>
+        <div class="content-cta__actions">
+          <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ post_folder }}/" target="_blank" rel="noopener noreferrer" data-new-post><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>发表新文章</a>
+          <a class="btn btn--ghost-dark" href="{{ '/manage/' | relative_url }}">查看内容管理</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>

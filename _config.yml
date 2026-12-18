@@ -1,122 +1,76 @@
-# (string) Title of your wiki
-title: 云母Dota2
-#demo_ver: 1.0.13
-#remote_theme: Drassil/git-wiki-theme@master
-description: 云母组Dota2社团-云母刀刀社主页
-show_downloads: false
-show_wiki_pages: true
-show_wiki_pages_limit: 10
-paginate: 5
-paginate_path: "assets/blog/page:num"
-blog_feature: true
-show_wiki_posts: true
-show_wiki_posts_limit: 10
-logo_url: assets/images/1200px-Wikipedia-logo-v2.svg_.png
-google_analytics:
-git_branch: main
-use_github_wiki: false
-use_prose_io: false
-service: github
-search_engine : "js"
-#google_cse_token: 007197903287787072094:8rbvkeqo6qw
-wiki_folder : "wiki"
-permalink: /blog/posts/:year/:month/:day/:title:output_ext
-site_root: 
+# ============================================================
+# 云母刀刀社 · MICA DOTA II
+# Jekyll / GitHub Pages 配置
+# ============================================================
 
-#
-# Jekyll configurations
-#
+title: 云母刀刀社
+title_en: MICA DOTA II
+tagline: 散爆网络 Dota2 爱好者兴趣社团
+description: 散爆网络内部 Dota2 爱好者兴趣社团「云母刀刀社」主页 —— 赛事档案、选手名册、战术百科与社团 Wiki。
+url: https://omgdota.com
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Shanghai
 
-# You can customize it changing default layout for all pages
-# More info: https://jekyllrb.com/docs/configuration/
-#
-# git-wiki includes some internal themes that you can choose
-# check _layouts folder
-#
+# GitHub 仓库信息（用于 Git-Wiki 的查看 / 编辑 / 历史 / 删除 / 新建链接）
+repository_url: https://github.com/MicaDota2/homepage
+branch: main
+wiki_folder: wiki
+post_folder: _posts
+
+# 构建设置
 markdown: kramdown
 highlighter: rouge
 kramdown:
   input: GFM
+  hard_wrap: false
+  auto_ids: true
   syntax_highlighter: rouge
+sass:
+  style: compressed
 
+# GitHub Pages 白名单插件
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+
+# 默认布局与固定链接
+# - wiki/ 下的 Markdown 页面：无扩展名短链接，例如 /2ndMITIntroduce
+# - _posts/ 下的攻略文章：保留原有 /blog/posts/年/月/日/标题.html 链接
 defaults:
- - 
-    scope:
+  - scope:
       path: "wiki"
     values:
-      permalink: /:basename
- -
-    scope:
-      path: "" # an empty string here means all files in the project
-    values:
-      layout: "git-wiki-default"
- -
-    scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "git-wiki-default"
- -
-    scope:
+      layout: "wiki"
+      permalink: "/:basename"
+  - scope:
       path: ""
       type: "posts"
     values:
-      layout: "git-wiki-post"
- -
-    scope:
-      path: assets/blog
-    values:
-      layout: "git-wiki-blog"
-sass:
-    style: compressed
-plugins:
-  - jekyll-avatar
-  - jekyll-coffeescript
-  - jekyll-default-layout
-  - jekyll-feed
-  - jekyll-gist
-  - jekyll-paginate
-  - jekyll-mentions
-  - jekyll-optional-front-matter
-  - jekyll-readme-index
-  - jekyll-redirect-from
-  - jekyll-remote-theme
-  - jekyll-relative-links
-  - jekyll-seo-tag
-  - jekyll-sitemap
-  - jekyll-titles-from-headings
-  - jemoji
+      layout: "post"
+      order: 99
+      reading_time: 20
+      accent: "gold"
+      toc: true
 
+permalink: /blog/posts/:year/:month/:day/:title:output_ext
 
-#
-# INCLUDING HOOKS
-# They are optional, change them only if you need
-# Check wiki documentation to learn how they work
-#
-
-inc_before_toc : 
-inc_after_toc : 
-inc_before_content : 
-#inc_after_content: "drassil/comments.html"
-inc_before_footer : 
-inc_after_footer : 
-inc_before_head : 
-inc_after_head : 
-inc_before_meta : 
-inc_after_meta : 
-inc_before_scripts : 
-inc_after_scripts : 
-inc_before_styles : 
-inc_after_styles : 
-inc_before_header : 
-inc_after_head : "drassil/head.html"
-inc_after_header : "drassil/head.html"
-inc_before_tail : 
-inc_after_tail : 
-inc_before_tools : 
-inc_after_tools : 
-
-inc_before_page_list : "drassil/sidebar.html"
-inc_after_page_list :
-inc_before_post_list :
-inc_after_post_list :
+# 不参与站点构建的说明文档与开发文件
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - PULL_REQUEST_TEMPLATE.md
+  - LICENSE
+  - sync-wiki.sh
+  - Dockerfile
+  - docker-compose.yml
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - wiki/extensionless
+  - .preview

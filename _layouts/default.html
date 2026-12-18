@@ -1,4 +1,40 @@
----
-title: Default
-layout: git-wiki-default
----
+<!doctype html>
+<html lang="zh-CN">
+{% include head.html %}
+<body class="page-{{ page.layout | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}" data-repo="{{ site.repository_url | default: 'https://github.com/MicaDota2/homepage' }}" data-branch="{{ site.branch | default: 'main' }}" data-wiki-folder="{{ site.wiki_folder | default: 'wiki' }}" data-post-folder="{{ site.post_folder | default: '_posts' }}">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  {% include icons.html %}
+  {% include header.html %}
+  {{ content }}
+  {% include footer.html %}
+  {% include search-modal.html %}
+
+  <button class="to-top" type="button" data-to-top aria-label="回到页面顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭图片预览"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="confirm-modal" id="confirm-modal" hidden>
+    <div class="confirm-modal__backdrop" data-confirm-cancel></div>
+    <div class="confirm-modal__panel" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <div class="confirm-modal__icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></div>
+      <h2 id="confirm-title">确认删除这个页面？</h2>
+      <p id="confirm-message">此操作会打开 GitHub 删除确认页面，确认提交后内容将被移除。</p>
+      <div class="confirm-modal__actions">
+        <button class="btn btn--ghost-dark" type="button" data-confirm-cancel>取消</button>
+        <a class="btn btn--danger" id="confirm-proceed" href="#" target="_blank" rel="noopener noreferrer">前往 GitHub 删除</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ '/assets/js/search-index.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H' }}"></script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H' }}"></script>
+</body>
+</html>

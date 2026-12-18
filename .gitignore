@@ -1,3 +1,6 @@
 _site
-Gemfile.*.lock
+.jekyll-cache
 .sass-cache
+Gemfile.*.lock
+.preview
+node_modules

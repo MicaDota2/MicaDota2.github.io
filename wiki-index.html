@@ -1,0 +1,109 @@
+---
+layout: default
+title: 社团 Wiki
+description: 云母刀刀社的公共档案库：赛事记录、活动规则与一切值得留存的内容。支持查看、编辑、新建与删除页面。
+permalink: /wiki/
+search_title: 社团 Wiki
+search_summary: 社团档案库：赛事记录、活动规则与赛后数据，由 Git-Wiki 共同维护。
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign wiki_folder = site.wiki_folder | default: "wiki" %}
+{% assign wiki_pages = site.pages | where: "layout", "wiki" %}
+<main id="main">
+  <section class="page-hero page-hero--compact">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <span aria-current="page">社团 Wiki</span>
+      </nav>
+      <div class="page-hero__row">
+        <div class="page-hero__copy">
+          <span class="eyebrow eyebrow--light">GUILD ARCHIVE · WIKI</span>
+          <h1>社团 Wiki</h1>
+          <p class="page-hero__desc">社团的公共档案库：赛事记录、活动规则与一切值得留存的内容。基于 Git 驱动，每个页面都可以随时查看、编辑、追溯历史或新建。</p>
+          <div class="page-hero__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>{{ wiki_pages | size }} 个档案页面</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>Markdown + Git 版本管理</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>社团成员共同维护</span>
+          </div>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Wiki 页面</a>
+          <a class="btn btn--ghost-light" href="{{ '/manage/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>内容管理</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light wiki-index">
+    <div class="container">
+      <div class="section-head section-head--compact" data-reveal>
+        <span class="eyebrow">ALL PAGES · 全部档案</span>
+        <div class="section-head__row">
+          <h2 class="section-head__title">社团档案库</h2>
+          <div class="section-head__side"><p>赛事记录、活动规则、赛后数据…… 凡是值得留给下一届的东西，都可以在这里建档。新页面会自动出现在这个列表里。</p></div>
+        </div>
+      </div>
+      {% if wiki_pages.size > 0 %}
+      <div class="wiki-index__grid">
+        {% for wp in wiki_pages %}
+        <article class="archive-card" data-reveal style="--delay:{{ forloop.index0 | times: 0.07 }}s">
+          <a class="archive-card__media" href="{{ wp.url | relative_url }}" aria-hidden="true" tabindex="-1">
+            {% if wp.cover %}
+            <img src="{{ wp.cover | relative_url }}" alt="" loading="lazy">
+            {% else %}
+            <span class="archive-card__placeholder"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><small>WIKI ARCHIVE</small></span>
+            {% endif %}
+          </a>
+          <div class="archive-card__body">
+            <div class="archive-card__meta">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>{{ wp.path }}</span>
+              {% if wp.date %}<span>{{ wp.date | date: "%Y.%m.%d" }}</span>{% endif %}
+            </div>
+            <h3><a href="{{ wp.url | relative_url }}">{{ wp.title | default: wp.name | replace: ".md", "" }}</a></h3>
+            <p>{{ wp.description | default: "查看这个 Wiki 页面的完整内容。" }}</p>
+            <div class="archive-card__foot">
+              <a class="btn btn--ink btn--sm" href="{{ wp.url | relative_url }}">查看页面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <div class="archive-card__tools">
+                <a class="tool-icon" href="{{ repo }}/edit/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="编辑此页面" aria-label="编辑 {{ wp.title | default: wp.name | escape }}"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                <a class="tool-icon" href="{{ repo }}/commits/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="查看变更历史" aria-label="查看 {{ wp.title | default: wp.name | escape }} 的变更历史"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg></a>
+                <a class="tool-icon" href="{{ repo }}/blob/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="查看 Markdown 源码" aria-label="查看 {{ wp.title | default: wp.name | escape }} 的源码"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></a>
+                <a class="tool-icon tool-icon--danger" href="{{ repo }}/delete/{{ branch }}/{{ wp.path }}" target="_blank" rel="noopener noreferrer" title="删除此页面" aria-label="删除 {{ wp.title | default: wp.name | escape }}" data-confirm="删除「{{ wp.title | default: wp.name | escape }}」？将打开 GitHub 删除页面，确认提交后该页面会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+        <a class="archive-card archive-card--new" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki data-reveal style="--delay:0.14s">
+          <span class="archive-card__plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></span>
+          <h3>新建 Wiki 页面</h3>
+          <p>在 GitHub 上创建一个新的 Markdown 文件，提交后它会自动出现在这里，并拥有独立的短链接。</p>
+          <span class="text-link text-link--dark">前往创建 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </a>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-state__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+        <h2>档案库还是空的</h2>
+        <p>创建第一个 Wiki 页面，把社团的第一段故事记录下来。</p>
+        <a class="btn btn--gold" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Wiki 页面</a>
+      </div>
+      {% endif %}
+
+      <div class="howto" data-reveal>
+        <div class="howto__head">
+          <span class="eyebrow">HOW IT WORKS</span>
+          <h2>如何维护社团 Wiki</h2>
+        </div>
+        <div class="howto__grid">
+          <div class="howto__step"><span>01</span><h3>新建页面</h3><p>在 <code>wiki/</code> 目录下创建 <code>.md</code> 文件。页面短链接会自动生成为 <code>/文件名</code>，例如 <code>wiki/2ndMITIntroduce.md</code> → <code>/2ndMITIntroduce</code>。</p></div>
+          <div class="howto__step"><span>02</span><h3>编写内容</h3><p>支持 Markdown 表格、图片与 HTML 混排。建议在文件开头写上 <code>title</code> 与 <code>description</code>，页面标题、摘要和站内搜索会自动读取它们。</p></div>
+          <div class="howto__step"><span>03</span><h3>编辑、追溯与删除</h3><p>每个页面都提供编辑、历史、源码与删除入口。所有修改都通过 Git 提交留痕，误删也能从历史版本中找回。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

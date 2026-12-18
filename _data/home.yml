@@ -1,0 +1,76 @@
+hero:
+  eyebrow: MICA DOTA 2 COMMUNITY
+  title_cn: 云母刀刀社
+  title_en: MICA DOTA II
+  lead: 散爆网络内部的 Dota2 爱好者兴趣小组。成立于 2021 年 7 月 23 日 —— 在不影响本职与生活的前提下，把同事变成队友，把业余时间打成一场好局。
+  primary_cta:
+    label: 探索赛事档案
+    url: '#honors'
+  secondary_cta:
+    label: 阅读战术百科
+    url: /blog/
+stats:
+  - key: roster
+    value: '28'
+    label: 现役选手
+    en: ACTIVE PLAYERS
+  - key: tournaments
+    value: '03'
+    label: 自办赛事
+    en: TOURNAMENTS
+  - key: guides
+    value: '04'
+    label: 硬核攻略
+    en: FIELD GUIDES
+  - key: founded
+    value: '2021'
+    label: 成立年份
+    en: FOUNDED
+about:
+  eyebrow: 01 — ABOUT THE GUILD
+  title: 不为 KPI，<br>只为一场好局。
+  intro: 云母刀刀社是散爆网络内的 Dota2 爱好者内部组织的兴趣小组，于 2021 年 7 月 23 日成立。
+  quote: 社团的成立初衷，只是为了在不影响公司业务、工作排期、现实生活的前提下，和同事促进交流，业余时间能够一起愉快游戏。
+  quote_author: 云母刀刀社 · 成立宣言
+  values:
+    - 'no': '01'
+      icon: shield
+      title: 不影响本职与生活
+      text: 一切开黑与赛事都安排在业余时间。公司业务、工作排期与现实生活，永远排在游戏之前。
+    - 'no': '02'
+      icon: users
+      title: 从同事，到队友
+      text: 用一场场对局拉近距离，在沟通与配合中认识工位之外的彼此，让同事关系多一层战友情。
+    - 'no': '03'
+      icon: trophy
+      title: 把热爱做成档案
+      text: 自办邀请赛、直播与录像、硬核攻略与 Wiki —— 我们把业余的热爱，认真做成了有迹可循的社团历史。
+  resources_title: 社团文档
+  resources_en: RESOURCES
+  resources:
+    - icon: user-plus
+      title: 选手注册流程
+      desc: 新同学入社与选手登记说明
+      url: https://docs.qq.com/doc/DSEJIS0JJVEVQbHl5
+    - icon: flag
+      title: 战队注册流程
+      desc: 组队参赛与队长登记流程
+      url: https://docs.qq.com/doc/DSGFoZ1NYVE1tZWJH
+    - icon: scroll
+      title: 赛制和规则
+      desc: 云母赛事赛制与规则总表
+      url: https://docs.qq.com/sheet/DTHBjZnROR2F6eExh?tab=nhcfcu
+roster:
+  eyebrow: 03 — THE ROSTER
+  title: 我们的开黑名单
+  note: 早期成员按 ID 序号升序，后续成员按照加入顺序排序。收录的前提是新同学和群友开黑过，即可被认定为活跃玩家，就会被收录进来。
+  join_title: 期待新同学加入……
+  join_text: 和群友开黑过，就能被收录进名册。
+  join_link: 了解选手注册流程
+  join_url: https://docs.qq.com/doc/DSEJIS0JJVEVQbHl5
+  alumni_title: 转会选手
+  alumni_note: 转会选手信息记录在此，他们的荣誉一直流传在社团中！
+guides:
+  eyebrow: 04 — FIELD MANUAL
+  title: 把「看着打」，<br>拆解成每一步。
+  note: 由社团成员撰写的硬核 Dota2 长篇攻略：从五号位对线、前期与中期运营，到出装思路，全部来自实战复盘与长期思考。

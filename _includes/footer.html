@@ -1,0 +1,78 @@
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta" data-reveal>
+      <div class="footer-cta__copy">
+        <span class="eyebrow eyebrow--light">READY FOR THE NEXT MATCH?</span>
+        <h2>下一局，<span>一起开黑。</span></h2>
+        <p>想加入云母刀刀社？先看看选手注册流程，或者直接来直播间坐坐。无论天梯几分，能一起愉快游戏就是好队友。</p>
+      </div>
+      <div class="footer-cta__actions">
+        <a class="btn btn--gold btn--lg" href="https://docs.qq.com/doc/DSEJIS0JJVEVQbHl5" target="_blank" rel="noopener noreferrer">选手注册流程 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="btn btn--ghost-light btn--lg" href="{{ '/wiki/' | relative_url }}">逛逛社团 Wiki</a>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="{{ '/' | relative_url }}">
+          <img class="brand__mark" src="{{ '/assets/img/mark.svg' | relative_url }}" width="46" height="46" alt="">
+          <span class="brand__text"><span class="brand__cn">{{ site.title }}</span><span class="brand__en">{{ site.title_en }} · EST. 2021</span></span>
+        </a>
+        <p>散爆网络内部 Dota2 爱好者兴趣小组。不影响工作与生活，只认真开黑、办赛、写攻略。</p>
+        <div class="footer-brand__badge">
+          <span class="pulse-dot"></span> 云母刀刀社 · 成立于 2021.07.23
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>探索站点</h3>
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">首页</a></li>
+          <li><a href="{{ '/' | relative_url }}#honors">赛事荣誉</a></li>
+          <li><a href="{{ '/' | relative_url }}#roster">选手名册</a></li>
+          <li><a href="{{ '/blog/' | relative_url }}">战术百科</a></li>
+          <li><a href="{{ '/wiki/' | relative_url }}">社团 Wiki</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>社团文档</h3>
+        <ul>
+          <li><a href="https://docs.qq.com/doc/DSEJIS0JJVEVQbHl5" target="_blank" rel="noopener noreferrer">选手注册流程 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="https://docs.qq.com/doc/DSGFoZ1NYVE1tZWJH" target="_blank" rel="noopener noreferrer">战队注册流程 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="https://docs.qq.com/sheet/DTHBjZnROR2F6eExh?tab=nhcfcu" target="_blank" rel="noopener noreferrer">赛制和规则 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="{{ '/2ndMITIntroduce' | relative_url }}">第二届赛事档案</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>直播与影像</h3>
+        <ul>
+          <li><a href="https://live.bilibili.com/3242526?visit_id=2hde9xnuuhm0" target="_blank" rel="noopener noreferrer">B站直播间 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="https://www.youtube.com/channel/UCkT7EDVTSslICIn0Ho-fi5g" target="_blank" rel="noopener noreferrer">YouTube 频道 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="https://www.twitch.tv/acghongniu" target="_blank" rel="noopener noreferrer">Twitch 频道 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="https://www.bilibili.com/medialist/play/1331609?from=space&business=space_series&business_id=714746" target="_blank" rel="noopener noreferrer">赛事录像列表 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>内容维护</h3>
+        <ul>
+          <li><a href="{{ '/manage/' | relative_url }}">内容管理中心</a></li>
+          <li><a href="{{ repo }}/new/{{ branch }}?filename={{ site.wiki_folder | default: 'wiki' }}/" target="_blank" rel="noopener noreferrer">新建 Wiki 页面 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="{{ repo }}/new/{{ branch }}?filename={{ site.post_folder | default: '_posts' }}/" target="_blank" rel="noopener noreferrer">发表新文章 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="{{ repo }}" target="_blank" rel="noopener noreferrer">GitHub 仓库 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+          <li><a href="{{ repo }}/commits/{{ branch }}" target="_blank" rel="noopener noreferrer">全部变更历史 <svg class="icon icon--xs" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-bottom__copy">© {{ site.time | date: "%Y" }} {{ site.title }} · {{ site.title_en }} COMMUNITY. 保留所有权利。</p>
+      <p class="footer-bottom__note">本站为散爆网络内部 Dota2 兴趣社团主页，非商业用途；Dota 2 及相关商标归 Valve Corporation 所有。</p>
+      <p class="footer-bottom__tech">Powered by Jekyll · Git-Wiki Workflow · Hosted on GitHub Pages</p>
+    </div>
+  </div>
+</footer>

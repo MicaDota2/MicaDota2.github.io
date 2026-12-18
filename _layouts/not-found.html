@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+<main id="main">
+  <section class="not-found">
+    <div class="not-found__bg" aria-hidden="true"></div>
+    <div class="container not-found__inner">
+      <div class="not-found__art" aria-hidden="true">
+        <span class="not-found__code">404</span>
+        <span class="not-found__slash"></span>
+      </div>
+      <span class="eyebrow eyebrow--light">LOST IN THE JUNGLE</span>
+      <h1>这片野区，<span class="text-gold">还没有刷新。</span></h1>
+      <p class="not-found__desc">你访问的页面不存在，可能已被移动、改名，或者还没有被创建。如果你是想新建一个社团 Wiki 页面，可以直接在 GitHub 上创建它。</p>
+      <div class="not-found__path">请求路径：<code id="not-found-path">/</code></div>
+      <div class="not-found__actions">
+        <a class="btn btn--gold btn--lg" href="{{ '/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>返回首页</a>
+        <button class="btn btn--ghost-light btn--lg" type="button" data-search-open><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>搜索全站</button>
+        <a class="btn btn--ghost-light btn--lg" id="not-found-create" href="{{ repo }}/new/{{ branch }}?filename={{ site.wiki_folder | default: 'wiki' }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>在 GitHub 创建此页面</a>
+      </div>
+      <div class="not-found__links">
+        <span>或者去这里看看</span>
+        <a href="{{ '/wiki/' | relative_url }}">社团 Wiki</a>
+        <a href="{{ '/blog/' | relative_url }}">战术百科</a>
+        <a href="{{ '/manage/' | relative_url }}">内容管理</a>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="云母刀刀社">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FFE9B8"/>
+      <stop offset="0.48" stop-color="#E8B45A"/>
+      <stop offset="1" stop-color="#9C621D"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A131C"/>
+      <stop offset="0.55" stop-color="#15141F"/>
+      <stop offset="1" stop-color="#090B11"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#F04B58" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#F04B58" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 3.2 57 12.6v20.2c0 14.6-11.5 23.2-25 28-13.5-4.8-25-13.4-25-28V12.6L32 3.2Z" fill="url(#shield)"/>
+  <path d="M32 3.2 57 12.6v20.2c0 14.6-11.5 23.2-25 28-13.5-4.8-25-13.4-25-28V12.6L32 3.2Z" fill="url(#ember)"/>
+  <path d="M32 3.2 57 12.6v20.2c0 14.6-11.5 23.2-25 28-13.5-4.8-25-13.4-25-28V12.6L32 3.2Z" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 8.6 52.5 16.2v16.4c0 11.8-9 18.9-20.5 23-11.5-4.1-20.5-11.2-20.5-23V16.2L32 8.6Z" fill="none" stroke="#E8B45A" stroke-opacity="0.32" stroke-width="0.9"/>
+  <path d="M32 12.6 36.3 18.7 32 24.8 27.7 18.7 32 12.6Z" fill="#D42B3A" stroke="#FFD98C" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M18.6 45.2V24.6L32 36.2l13.4-11.6v20.6h-7.2V33.6L32 39l-6.2-5.4v11.6h-7.2Z" fill="url(#gold)"/>
+  <path d="M18.6 45.2V24.6L32 36.2" fill="none" stroke="#FFF3D4" stroke-opacity="0.55" stroke-width="0.7"/>
+</svg>

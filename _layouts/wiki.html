@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% assign repo = site.repository_url | default: "https://github.com/MicaDota2/homepage" %}
+{% assign branch = site.branch | default: "main" %}
+{% assign wiki_title = page.title | default: page.name | replace: ".md", "" %}
+{% assign wiki_folder = site.wiki_folder | default: "wiki" %}
+<main id="main">
+  <section class="page-hero page-hero--compact">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <a href="{{ '/wiki/' | relative_url }}">社团 Wiki</a>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        <span aria-current="page">{{ wiki_title }}</span>
+      </nav>
+      <div class="page-hero__row">
+        <div class="page-hero__copy">
+          <span class="eyebrow eyebrow--light">GUILD ARCHIVE · WIKI</span>
+          <h1>{{ wiki_title }}</h1>
+          {% if page.description %}<p class="page-hero__desc">{{ page.description }}</p>{% endif %}
+          <div class="page-hero__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>{{ page.path }}</span>
+            {% if page.date %}<span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>{{ page.date | date: "%Y.%m.%d" }}</span>{% endif %}
+            <span><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>Git-Wiki 档案页面</span>
+          </div>
+        </div>
+        <div class="page-hero__actions">
+          <a class="btn btn--gold" href="{{ repo }}/edit/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑本页</a>
+          <a class="btn btn--ghost-light" href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建页面</a>
+          <div class="page-hero__mini-actions">
+            <a class="icon-link" href="{{ repo }}/commits/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>历史</a>
+            <a class="icon-link" href="{{ repo }}/blob/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>源码</a>
+            <a class="icon-link icon-link--danger" href="{{ repo }}/delete/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer" data-confirm="删除「{{ wiki_title | escape }}」？将打开 GitHub 删除页面，确认提交后该页面会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>删除</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="reading-progress" aria-hidden="true"><span class="reading-progress__bar" data-reading-bar></span></div>
+
+  <section class="section section--light article-section">
+    <div class="container article-layout{% if page.toc == false %} article-layout--no-toc{% endif %}">
+      <aside class="article-aside">
+        <details class="toc-card" open>
+          <summary><span><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>本页目录</span><svg class="icon toc-card__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+          <nav class="toc-nav" data-toc aria-label="本页目录"></nav>
+        </details>
+        <div class="aside-card">
+          <h2><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>页面操作</h2>
+          <div class="aside-card__links">
+            <a href="{{ repo }}/edit/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑本页</a>
+            <a href="{{ repo }}/new/{{ branch }}?filename={{ wiki_folder }}/" target="_blank" rel="noopener noreferrer" data-new-wiki><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Wiki 页面</a>
+            <a href="{{ repo }}/commits/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>查看变更历史</a>
+            <a href="{{ repo }}/blob/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>查看 Markdown 源码</a>
+            <a class="is-danger" href="{{ repo }}/delete/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer" data-confirm="删除「{{ wiki_title | escape }}」？将打开 GitHub 删除页面，确认提交后该页面会从站点移除。"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>删除本页</a>
+          </div>
+          <a class="aside-card__back" href="{{ '/wiki/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>返回社团 Wiki</a>
+        </div>
+      </aside>
+      <article class="article-card">
+        <div class="article-body" id="article-content" data-article>{{ content }}</div>
+        <footer class="article-footer">
+          <div class="article-footer__info">
+            <span class="article-footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-git"></use></svg>Git-Wiki 档案</span>
+            <p>本页面是仓库中的 Markdown 文件 <code>{{ page.path }}</code>，每一次修改都会记录在 Git 历史中，可随时回退或对比。</p>
+          </div>
+          <div class="article-footer__actions">
+            <a class="btn btn--ghost-dark btn--sm" href="{{ repo }}/edit/{{ branch }}/{{ page.path }}" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑此页</a>
+            <a class="btn btn--ghost-dark btn--sm" href="{{ '/wiki/' | relative_url }}">所有 Wiki 页面</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,132 @@
+# 现役社团选手名册（按加入顺序排列；新增成员时在列表末尾追加一项即可）
+active:
+  - name: Baka
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202204/index/73cf9b7503b9a7b59b9e0e84ed78dcdda56aedbc_full.jpg
+    role: 社长
+  - name: 洋葱
+    rank: 卫士
+    rank_key: guardian
+    avatar: /img/inpost/202107/main_page/dead4f5f31b0e03b709d5bee3b1ac11d6e4d3889_full.jpg
+  - name: 钟尧
+    rank: 一代传奇
+    rank_key: legendary
+    avatar: /img/inpost/202107/main_page/a7d57f09869fe9855eab555557b2299ac4db7821_full.jpg
+  - name: 月辻
+    rank: 中军
+    rank_key: crusader
+    avatar: /img/inpost/202107/main_page/08483eb75214a74f759a9221c5836b9e758489d0_full.jpg
+  - name: NPND
+    rank: 先锋
+    rank_key: herald
+    avatar: /img/inpost/202107/main_page/4978949cde16178fcd8efd2a7bea30b2dc57ef65_full.jpg
+  - name: 可乐
+    rank: 卫士
+    rank_key: guardian
+    avatar: /img/inpost/202204/054588612c1995ad6862ac4077e748b8f91adec4_full.jpg
+  - name: 迷雾
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202107/main_page/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full-16400993249929.jpg
+  - name: like
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202107/main_page/dc46ded6493d8e646ab50a8379f57db3b12c3fd7_full.jpg
+  - name: 冬奇
+    rank: 超凡入圣
+    rank_key: divine
+    avatar: /img/inpost/202107/main_page/e95e5db55a957b9f4cd614e6719cdde6189179b1_full.jpg
+  - name: houki
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202107/main_page/9c5956c5381db45008582ac29c28591de4b801db_full.jpg
+  - name: 老冰棍
+    rank: 万古流芳
+    rank_key: ancient
+    avatar: /img/inpost/202107/main_page/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full-164009944591218.jpg
+  - name: 牛牛
+    rank: 卫士
+    rank_key: guardian
+    avatar: /img/inpost/202107/main_page/a913a403ae10d5a670252096d76d145e0d6e7958_full.jpg
+  - name: 无尽
+    rank: 中军
+    rank_key: crusader
+    avatar: /img/inpost/202107/main_page/aa5a2de307eecbb45f911252e2ca7884b048e0af_full.jpg
+  - name: 十三
+    rank: 传奇
+    rank_key: legend
+    avatar: /img/inpost/202107/main_page/45cfd38cfa53817492f405ec3fd3cdbc2a2896b5_full.jpg
+  - name: 大古
+    rank: 卫士
+    rank_key: guardian
+    avatar: /img/inpost/202204/index/299b165428168642c4c805978b6b0bbaf85d3414_full.jpg
+  - name: 树枝
+    rank: 中军
+    rank_key: crusader
+    avatar: /img/inpost/202107/main_page/ebb8a114243d0dc50596cbd3ee99f289617c2317_full.jpg
+  - name: 帕克
+    rank: 一代传奇
+    rank_key: legendary
+    avatar: /img/inpost/202107/main_page/4e0f9df2a984e2208844614afdfb59c8f903b7a6.jpg
+  - name: 潮汐
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202204/index/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full-164009959254826.jpg
+  - name: 夏洛克
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202107/main_page/2d2fce562131b51ec05f22b3cc75d4901acd73f6_full.jpg
+  - name: 冰果
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202107/main_page/bbc5ef4b24c29a8fade728e2272bb98087c25e75_full.jpg
+  - name: 泡面
+    rank: 中军
+    rank_key: crusader
+    avatar: /img/inpost/202204/e37d6ca3367bfcd722ad8f94478e2cc483817219_full.jpg
+  - name: 二号机
+    rank: 先锋
+    rank_key: herald
+    avatar: /img/inpost/202204/3d333bac75c9eb2047c897aee8d786e4d456a3c1_full.jpg
+  - name: 青叶
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202204/index/b593e4188c469fab55162fc3802021e1a0e3eca1_full.jpg
+  - name: 秋风
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202204/e4a5c7be621c50554c747fc2c986cf87e3dac03a_full.jpg
+  - name: 十九
+    rank: 统帅
+    rank_key: archon
+    avatar: /img/inpost/202204/351cbe22acdd3809abf23a48b2cb4dacc19f8bb8_full.jpg
+  - name: 萧瑟
+    rank: 未定级
+    rank_key: unranked
+    avatar: /img/inpost/202204/index/b6d9a46ca4f785461bcfd77b84b195d5c830b2d8_full.jpg
+  - name: 清辉
+    rank: 冠绝一世
+    rank_key: immortal
+    avatar: /img/inpost/202204/index/b405652c0ce066fe38db7a7dbcaf7dc846e5ad95_full.jpg
+  - name: 兰子
+    rank: 卫士
+    rank_key: guardian
+    avatar: /img/inpost/202204/index/08b86710d65621bde96a342ed5603896cda696e0_full.jpg
+alumni:
+  - name: 瘦宅
+    rank: 卫士
+    rank_key: guardian
+    avatar: /img/inpost/202107/main_page/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg
+  - name: 大师
+    rank: 中军
+    rank_key: crusader
+    avatar: /img/inpost/202107/main_page/b0e968220c49586e5f1404b8d8225627aa2227ef_full.jpg
+  - name: 辣粉
+    rank: 超凡入圣
+    rank_key: divine
+    avatar: /img/inpost/202204/index/80a438be1d6366836966a1a2eed5b1564098b72e_full.jpg
+  - name: 勺子
+    rank: 中军
+    rank_key: crusader
+    avatar: /img/inpost/202204/index/86ef5bd299c9069cb71823556d7cc4df95cba8e3_full.jpg
